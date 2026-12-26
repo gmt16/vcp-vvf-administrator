@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:09.02_-_Orchestrator_Use_Cases
+When does VCF Operations Orchestrator add value to a vSphere operation?	When a repeatable operational outcome requires dependent steps, coordination across systems or targets, and a handoff that must be verified.
+How is a workflow definition different from a workflow run?	The definition is the saved reusable procedure. A run is one execution of that definition with its own identifier, state, timing, parameters, outputs, and evidence.
+Why is submitting a workflow run not the same as completing the operation?	Starting a run is asynchronous. The operator must inspect the run state and then verify the final result in the systems that own the outcome.
+In a VM-fulfillment workflow, what are useful inputs?	The request ID, desired VM name, source template, destination folder, and any fixed placement values needed to select the intended objects.
+What dependencies should be checked before a workflow creates a VM?	The template and capacity must be available; endpoints must be reachable and trusted; and each endpoint identity must have the privileges required by its step.
+What makes a value a workflow output rather than just a log message?	The workflow definition must expose it as an output for a later step, caller, or verification process to consume. A value printed in a log is not automatically an output.
+A team asks for last week's VM utilization. Why is a VCF Operations view or report a better fit than Orchestrator?	The requested deliverable is historical operational data, not a repeated state-changing sequence with dependent handoffs.
+A support engineer must power on one named VM once. When would direct vCenter be the better fit?	When no meaningful approval, sequencing, cross-system handoff, or repeated coordination is required.
+What should a use-case description establish before naming a workflow?	The repeated outcome, dependent steps, approval boundary, inputs, dependencies, output handoff, and acceptance evidence.
+How do authentication and authorization differ in a workflow dependency check?	Authentication establishes which identity is connecting. Authorization determines whether that authenticated identity has the required privilege on the target operation or object.
+Why must a workflow resolve the template and destination folder through the intended vCenter connection?	Object resolution tests the inventory path and confirms that the run will act on the exact intended objects in the correct vCenter.
+A clone task succeeded but the request-system update failed. What should the operator do before replaying the full workflow?	Inspect the failed step and retain the run ID, match the captured VM identifier to vCenter inventory and folder, and check whether the request record changed.
+Why is immediately replaying a full workflow risky after a partial failure?	The first run may already have created the resource, so replaying the clone step can create a duplicate while the original state is still uncertain.
+What acceptance evidence closes the TR-184 VM request safely?	The original run history identifies any failed handoff, exactly one VM for TR-184 is in the intended folder, the request contains its matching VM identifier, and the recovery action is recorded.
+What should an operator do when a workflow is suspended for a user interaction?	Inspect the pending question and route it to the designated authorized approver; do not start a second run just to bypass the unresolved interaction.

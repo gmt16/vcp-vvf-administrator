@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:02.04_Administer_Existing_VMs_vCenter
+For a planned interruption, prefer {{c1::Shut Down Guest OS}}; use {{c1::Power Off}} or {{c1::Reset}} only when the recovery procedure justifies a hard operation.
+A VM change should be verified at four layers: {{c1::task}}, {{c1::configuration}}, {{c1::guest}}, and {{c1::application}}.
+Expanding a virtual disk changes the hypervisor-presented capacity; the guest still needs a {{c1::rescan or device discovery}} and a {{c1::partition, volume, or file-system extension}}.
+Migration scope maps to the requirement: {{c1::compute resource only}} moves execution placement, {{c1::storage only}} moves files, and {{c1::both compute resource and storage}} moves both.
+Snapshot cleanup should use supported Snapshot Manager actions; {{c1::revert}} discards post-snapshot changes, while {{c1::delete or consolidate}} preserves current state but may perform a long, I/O-heavy merge.

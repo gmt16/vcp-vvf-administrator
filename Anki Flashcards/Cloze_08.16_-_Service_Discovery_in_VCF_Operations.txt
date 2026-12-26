@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.16_-_Service_Discovery_in_VCF_Operations
+Service Discovery activation is configured at the {{c1::vCenter integration}} level, even when only two VMs are used as an acceptance sample.
+On Linux distributions that split the discovery component from open-vm-tools, the package is {{c1::open-vm-tools-sdmp}}.
+The verification chain is: intended integration setting, collecting adapter, and a {{c1::named service under the intended VM}}.
+After a VMware Tools-related failure, compare exact builds, VM authentication status, and adapter logs for {{c1::namespace-not-ready}} evidence.
+A discovered service relationship identifies a path to test; it does not prove that the {{c1::business transaction succeeds}}.

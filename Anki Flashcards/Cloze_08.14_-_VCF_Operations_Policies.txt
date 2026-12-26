@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.14_-_VCF_Operations_Policies
+For per-datastore throughput in VCF Operations, both {{c1::State}} and {{c1::Instanced State}} must resolve to Activated.
+A direct policy assignment takes precedence over policies inherited through {{c1::groups}}.
+Among numbered VCF Operations group policies, {{c1::Priority 1}} is the highest priority.
+The policy marked {{c1::D}} is the default fallback policy in the priority order.
+The documented 9.0 metric path for per-datastore host throughput is {{c1::Host System → Datastore → Total Throughput}}.

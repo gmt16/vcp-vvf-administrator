@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:05.03_Supervisor_Services
+What four independent checks distinguish a visible Supervisor Service definition from a usable service?	Check entitlement, supported version, installation/configuration on the intended Supervisor, and effective consumer access (permissions, resources, endpoint and trust).
+What consumer outcome does VM Service provide?	A declaratively managed virtual machine, subject to approved image, class, storage and network choices.
+What consumer outcome does vSphere Kubernetes Service (VKS) provide?	A Kubernetes workload cluster with a control plane and worker nodes; applications then use that cluster's API.
+What is Harbor responsible for in this lesson?	Storing and distributing container images through an authorized registry endpoint; it does not provision the VM or Kubernetes cluster.
+What does an ingress controller do, and what does it not replace?	It routes incoming application traffic according to Kubernetes routing rules. It does not replace the registry, VM provider or persistent-volume service.
+What is Argo CD responsible for?	Git-driven application delivery and drift reconciliation toward declared application state; it does not replace VKS cluster provisioning or Harbor storage.
+What is the difference between a Supervisor Service definition and a Supervisor Service instance?	The definition/version is known and activated by the management plane; the instance is installed on a particular Supervisor and has desired/current version, namespace and configuration status.
+What prerequisite does the Supervisor-scoped service-create API require before installing a service?	The Supervisor Service and the selected version must be in the activated state.
+Which observations best prove that an installed Supervisor Service is the intended instance?	Its configuration status is expected, and its current version and service namespace match the intended installation.
+How should an administrator add another supported VKS version?	Add the version to the existing core Kubernetes Service identity; do not register a second Kubernetes Service with the same identity.
+A VKS service image fetch fails with an unknown certificate authority after SSL offloading. What should be investigated first?	Inspect the certificate chain presented by the proxy or firewall and configure the supported registry trust path for the replacement CA.
+Why is an enabled service-upgrade action not sufficient evidence of compatibility in the VCF 9.0 scenario?	Under a documented narrow asynchronous-upgrade condition, the UI can expose an incompatible version without its required image. Verify the running Supervisor, service version and image source.
+Why can the deployment owner for Harbor change without changing Harbor's purpose?	Harbor may be installed as a Supervisor Service, VKS package or Helm release. The layer changes the lifecycle owner and prerequisites, while Harbor remains the image registry.
+When tracing a Supervisor service request, which four points should be identified?	The API/interface, permitted namespace or project, controller that reconciles the request, and endpoint the consumer will test.
+What must a real acceptance test prove for a service?	The intended instance is healthy and configured; storage, network, DNS/TLS trust and permissions work; and a real consumer can perform the requested action.

@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:05.04_VKS_Provisioning_and_Administration
+In VKS, the selected workload-node Kubernetes distribution/release is identified by the {{c1::vSphere Kubernetes Release (VKr)}}.
+In Kubernetes RBAC, a RoleBinding grants permissions within {{c1::one namespace}}, whereas a ClusterRoleBinding grants access at cluster scope.
+In the VKS service lifecycle, registering a package must be followed by {{c1::activation on the intended Supervisor}} before verifying the active version.
+In VKS 3.4, creating or upgrading a Kubernetes 1.33 cluster requires {{c1::Cluster API (CAPI)}} rather than the deprecated TanzuKubernetesCluster API.
+A VKS request is not accepted as usable until reconciliation, workload API access, node readiness and {{c1::application and persistent-storage tests}} have been verified.

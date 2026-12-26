@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:03.03_Prepare_and_Deploy_a_vSAN_Cluster
+For VVF 9.0, which vSAN cluster role fits hosts that must run VMs and contribute local storage?	vSAN HCI. A vSAN storage cluster supplies storage to client compute clusters instead of running their workloads locally.
+For a vSAN ESA cluster on the VVF 9.0 baseline, which lifecycle-management method is supported?	Use vSphere Lifecycle Manager with a single cluster image. Legacy baseline lifecycle management is not the supported ESA path.
+Why is an NVMe label insufficient to approve devices for a vSAN ESA deployment?	The actual server, device, driver and firmware combination must match the target-release compatibility information and applicable ReadyNode configuration.
+An intended vSAN device is unavailable for claim. What should be checked before any destructive cleanup?	Verify its identity, compatibility, existing partitions and ownership. Preserve required data and exclude boot or occupied datastore devices before approved reprovisioning.
+How does device claiming differ between vSAN ESA and all-flash OSA?	ESA claims eligible flash into a host storage pool without a dedicated cache disk. Each all-flash OSA disk group has one flash cache device and one or more flash capacity devices.
+For an existing VVF 9.0 vCenter, how does the host networking starting state affect the vSAN deployment workflow?	Clean hosts with management networking suit Quickstart. A cluster with prepared vSAN networking can use manual enablement under Configure > vSAN > Services.
+What workaround is documented for the affected VCSA UI Installer 9.0 new-vSAN bootstrap option?	Deploy vCenter on an existing accessible non-vSAN datastore, then create the vSAN cluster through the vSphere Client. The documented CLI bootstrap is unaffected.
+What can happen if networking created by vSAN Quickstart is later changed outside Quickstart in 9.0?	Quickstart can no longer be used to add or configure additional hosts. Inspect the configuration and use the supported workflow for that state.
+A host responds on its management network but is partitioned in vSAN. What must be verified?	Verify the vSAN-enabled VMkernel interface and the storage path between hosts, including VLAN, uplinks and connectivity. Management reachability does not prove storage connectivity.
+Why can a small successful ping be insufficient after enabling jumbo frames for vSAN?	It does not test the full intended MTU. Test through the actual vSAN VMkernel interface with a nonfragmented packet sized for the intended IPv4 MTU, and validate the entire path.
+Does meeting the general 10 GbE vSAN ESA floor prove a VVF 9.0 network design is adequate?	No. Validate the specific ReadyNode profile and workload; 25 GbE or faster is recommended and some profiles require more.
+Why must VVF 9.0 vSAN raw-capacity entitlement and VM usable capacity be checked separately?	Entitlement covers raw capacity, while protection and system overhead reduce the space available for workloads. Growth and recovery also need headroom.
+A vSAN 9.x build-recommendation check is absent from Skyline Health. Does that alone show a failed deployment?	No. That check is integrated into vSphere Lifecycle Manager in vSAN 9.x. Continue reviewing the health findings that apply to the cluster and record the current result.
+What workload evidence should supplement vSAN datastore visibility during deployment acceptance?	Provision a test VM with a suitable explicit storage policy and verify power-on, disk access and policy compliance. Visibility alone does not prove the assigned requirements are met.
+What does a configured vSAN fault domain represent?	A group of hosts that can fail together, such as hosts sharing a failure boundary. Define fault domains to match the actual design.

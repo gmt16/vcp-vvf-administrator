@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:02.07_Encryption_Workloads_and_Infrastructure
+VM Encryption protects virtual-machine files at the {{c1::ESX hypervisor}} layer and is transparent to the {{c2::guest OS}}.
+Adding a vTPM encrypts the VM home state needed by the device, but does not automatically encrypt every {{c1::VMDK}}.
+A Standard Key Provider uses an external {{c1::KMS}} through {{c2::KMIP}}; a Native Key Provider derives key-encryption material from a {{c3::KDK}}.
+An encrypted VM always requires {{c1::Encrypted vMotion}} for live migration, while an unencrypted VM can use migration encryption independently.
+Recoverability requires the original provider {{c1::identity and key material}}, not merely a copied VMDK or a provider with the same display name.

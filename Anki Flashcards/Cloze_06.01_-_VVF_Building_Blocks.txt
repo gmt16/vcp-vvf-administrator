@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:06.01_-_VVF_Building_Blocks
+In VVF 9.0, the {{c1::VCF Installer}} automates deployment and prechecks; it is not the workload hypervisor.
+In the VVF operations architecture, an Operations {{c1::collector}} gathers data for the analytics platform.
+For vSAN workloads, {{c1::Storage Policy-Based Management (SPBM)}} expresses storage requirements that the underlying resources must satisfy.
+Among VVF supporting tools, {{c1::VMware Tools}} provides guest integration.
+Among VVF supporting tools, {{c1::VMware Remote Console}} provides access to VM consoles.

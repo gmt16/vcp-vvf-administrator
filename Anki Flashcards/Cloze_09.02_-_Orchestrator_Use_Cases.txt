@@ -1,0 +1,10 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:09.02_-_Orchestrator_Use_Cases
+A {{c1::workflow definition}} is the saved reusable procedure; a {{c2::workflow run}} is one execution with its own identifier and state.
+Starting a workflow run is {{c1::asynchronous}}, so submission is not proof of successful completion.
+A workflow run can be {{c1::running}}, {{c2::suspended}}, {{c3::completed}}, or {{c4::failed}}; the state must be interpreted with the final system evidence.
+A {{c1::workflow input}} tells a run which request, object, or condition to act on; a {{c2::workflow output}} is exposed for a later step, caller, or verification process.
+After a partial failure, {{c1::reconcile}} the run record, target inventory, and requesting system before replaying any consequential step.
+The exam baseline is {{c1::VVF 9.0}}; a public rolling API page or later-release workaround must be checked against the target {{c2::9.0.x build}} before being treated as deployment guidance.

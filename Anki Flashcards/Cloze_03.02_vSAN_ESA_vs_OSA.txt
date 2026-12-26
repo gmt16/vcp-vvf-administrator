@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:03.02_vSAN_ESA_vs_OSA
+In vSAN OSA, a disk group contains one {{c1::cache device}} and one or more {{c2::capacity devices}}.
+In vSAN ESA, a contributing host uses a single-tier {{c1::storage pool}} rather than OSA-style disk groups.
+For vSphere 9.0, a new vSAN cluster may use {{c1::OSA or ESA}} when the selected hardware is supported.
+An in-place OSA-to-ESA conversion is {{c1::unsupported}}; use a planned target and {{c2::data/workload movement}} instead.
+Before approving an architecture recommendation, check exact-release hardware support, workload fit, usable capacity, and {{c1::migration or reuse constraints}}.

@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.12_-_Data_Integrations
+In the VVF 9.0 vCenter account workflow, FQDN stands for {{c1::fully qualified domain name}} and identifies the source endpoint.
+For a vCenter validation timeout, test the Operations collection path to the source API over {{c1::TCP 443}}.
+A managed VCF 9.0 component integration may use a system-created {{c1::service account}} rather than a manually maintained administrator credential.
+When an existing VCF Operations integration is stopped, the integration menu action used to resume its data flow is {{c1::Start Collecting}}.
+For VCF Operations acceptance, verify that a sample VM has recent {{c1::metric sample timestamps}} and the expected host and cluster relationships.

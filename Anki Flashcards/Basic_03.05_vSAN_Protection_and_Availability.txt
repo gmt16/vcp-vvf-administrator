@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:03.05_vSAN_Protection_and_Availability
+A vSAN VM has compliant FTT=2 storage, but an application deletes valid records. Why does increasing FTT not recover them?	Redundancy preserves the current data, including the deletion. Recovery requires a valid earlier recovery point.
+In vSAN 9.0, what should you inspect to establish a VM object's actual resilience instead of relying on a cluster FTT capability display?	Inspect the object's assigned storage policy, compliance, and current health. Cluster capability does not prove the object's current protection.
+What does the witness contribute to a vSAN stretched cluster?	Voting metadata that helps maintain quorum and prevent conflicting writers. It does not hold a third payload copy.
+In a vSAN stretched cluster, how does site mirroring differ from local FTT within each site?	Site mirroring protects data across the two data sites. Local FTT adds resilience to failures within a data site, subject to sufficient resources.
+Why does accessible vSAN storage after a host failure not guarantee continuous application execution?	VMs on the failed host may need vSphere HA to restart them on surviving compute. Guest and application recovery can still cause downtime.
+Why are local immutable vSAN snapshots insufficient protection against destruction of the entire source datastore?	They share the source storage's failure boundary. Recovery needs a usable, tested copy outside that boundary.
+Does an immutable vSAN recovery point prove that the application data in it is clean?	No. Immutability protects retained snapshots from ordinary alteration or deletion, but an existing infection or bad application state may already be captured.
+What does a vSAN Data Protection protection group define?	Which VMs are protected, snapshot frequency, and retention. Its settings can also enable immutability.
+Can native vSAN Data Protection in the 9.0 scope protect OSA workloads by redirecting its local snapshots to an arbitrary Fibre Channel array?	No. It requires supported ESA storage, and arbitrary external-array snapshot redirection is unsupported.
+A VM with traditional vSphere snapshots cannot be enrolled in a vSAN Data Protection group. What should be checked before retrying?	Safely consolidate the existing snapshots with sufficient space and an appropriate change window. This enrollment restriction is not a universal ban on later backup snapshots.
+Can a vSAN Data Protection 9.x group provide coordinated protection for a database spanning VMs with shared virtual disks?	No. Shared disks and multi-VM consistency are unsupported by this mechanism; use a supported application-aware protection method.
+Why is a VVF 9.0 feature announcement insufficient evidence that remote vSAN replication is licensed?	Product applicability does not grant entitlement. Remote replication requires the relevant add-on license and supported source, target, and appliance versions.
+What protection tradeoff does Ensure accessibility make during vSAN host maintenance?	It moves data needed to maintain access, but affected objects may temporarily have reduced redundancy. Verify health and restore compliance after maintenance.
+Why can full data migration fail when one host leaves a six-host vSAN RAID-6/FTT=2 cluster despite free capacity?	Only five usable placement domains remain, but that layout requires six. More free bytes do not create another placement domain.
+What evidence should be checked when a vSAN 9.0 local protection-group health check reports an error?	Inspect the failed snapshot's timestamp and failure reason, then verify usable completed recovery points. A configured schedule alone does not prove successful protection.

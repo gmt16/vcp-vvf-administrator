@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:02.01_Install_Configure_ESX_vCenter_VVF
+The supported deployment order is {{c1::ESX host management}}, then vCenter {{c1::Stage 1 appliance deployment}}, then {{c1::Stage 2 service and identity setup}}.
+For ESX 9.0, the persistent boot minimum is {{c1::8 GB}}; local VMFS datastore capacity is a {{c2::separate storage decision}}.
+A vCenter acceptance record should include matching {{c1::forward and reverse DNS}}, successful {{c2::SSO inventory access}}, and independent {{c3::VAMI health/time evidence}}.
+The Small 9.0 vCenter profile uses {{c1::4 vCPUs and 21 GB memory}} for up to {{c2::100 hosts and 1,000 VMs}}.
+In a vCenter installation, {{c1::host root}} authorizes deployment onto ESX, {{c2::appliance root}} administers the appliance/VAMI, and the {{c3::SSO administrator}} manages vCenter inventory.

@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.13_-_Observe_vSAN_through_VCF_Storage_Operations
+What is the starting path for a vSAN storage investigation in VCF Storage Operations?	Identify the backing cluster, datastore, VM or VMDK, metric or health finding, and time window.
+What does a vSAN health score tell you, and what does it not prove?	It summarizes health checks and helps prioritize findings. It does not measure a particular VM's latency or prove that a workload is healthy.
+Why should a health finding and a workload performance symptom be investigated as separate evidence paths?	The finding may identify a cluster condition while the symptom belongs to a specific VM or VMDK. A cluster score cannot identify the cause of an object-level delay.
+What is the difference between raw capacity and planning headroom above reserved capacity?	Raw capacity is physical capacity before protection, reserves, and other accounting. Planning headroom is what remains after the applicable reserves are set aside.
+A cluster has 28 TiB raw free space and 18 TiB of enabled reserves. How much headroom remains above those reserves?	10 TiB. The calculation is 28 minus 18.
+Why can a 6 TiB logical disk require about 12 TiB of physical capacity?	A policy with two full copies, such as RAID-1 mirroring, stores the data twice before other overhead.
+Used bytes remain nearly flat, but total vSAN capacity falls after host maintenance. What should you verify first?	Verify that the expected hosts and capacity devices are still visible. The utilization percentage may have risen because the capacity denominator shrank.
+What question does IOPS answer in a vSAN performance chart?	How many input/output operations completed per second during the measured interval.
+What question does storage latency answer?	How long a measured read or write operation took to complete, commonly reported in milliseconds.
+What question does throughput answer, and why should it be read with IOPS?	Throughput is the amount of data transferred per unit of time. With similar IOPS, higher throughput can mean that each operation transferred more data.
+Which comparisons best test whether one VM's write delay was localized?	Compare the affected VM's write latency with its own comparable baseline, then compare peer VMs on the same datastore during the same interval.
+When should you choose Troubleshooting in vSAN Performance Diagnostics?	For a production symptom, using a collection window that contains the event and enough usable workload evidence.
+When should you choose Benchmarking in vSAN Performance Diagnostics?	When evaluating a new cluster before it enters production, with a benchmark or workload that produces enough I/O activity.
+What does enabling a required metric today do for a diagnostic scan of yesterday's missing interval?	It enables future collection but cannot populate the missing historical interval. Wait for fresh samples and scan a new window.
+What should a reproducible vSAN storage handoff record?	The cluster, datastore and VM/VMDK; time window and time zone; metric, direction and units or the health finding; baseline or peer comparison; diagnostic goal and collection state; and the next verification.

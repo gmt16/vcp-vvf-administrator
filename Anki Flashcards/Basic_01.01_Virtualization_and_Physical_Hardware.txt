@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:01.01_Virtualization_and_Physical_Hardware
+How does a hypervisor separate a VM workload from the physical server hardware?	It presents virtual hardware to the guest OS and controls how the VM uses physical resources.
+How does a calculation in an ESX VM reach a physical processor?	The guest OS assigns work to a vCPU. ESX schedules that vCPU on a physical processor that executes the instructions.
+Does assigning two vCPUs to a VM automatically dedicate two physical CPU cores to it?	No. The count tells the guest how many virtual processors it can use. ESX can share physical processor time among VMs.
+Does CPU virtualization require every guest instruction to be simulated in software?	No. Many instructions can execute directly on a physical processor while ESX retains control of sensitive operations.
+What evidence would favor CPU contention if a VM slows only during another VM’s nightly job?	Look for host CPU saturation coinciding with the slowdown and recovery when demand falls, with comparable input and stable storage response times.
+A VM has four vCPUs but its application uses one thread. Why might adding more vCPUs fail to improve performance?	Extra processors cannot split that single sequence of instructions into parallel work.
+Two guests use the same numeric memory address. Why can they still hold different private values there?	ESX maintains separate memory mappings for the VMs. The same guest address can lead to different locations in host memory.
+Why can one VM restart its guest OS while another independent VM keeps serving requests on the same healthy host?	Each VM runs a separate OS instance. Restarting one guest leaves the other guest and ESX running.
+An ESX host loses all power. The VM files survive, but no other host runs the VMs. What happens to their applications?	They stop executing. Stored files preserve data and configuration, but execution requires a working host.
+Only vCenter becomes unavailable in a vSAN-backed VVF environment. If ESX hosts, storage, and VM networks stay healthy, what happens to existing VMs?	They can continue running. ESX executes the guests and vSAN continues serving data independently of vCenter.
+After an outage, vCenter shows a VM as powered on. How would you verify that its application has recovered?	Send a fresh application request and check the result. VM power state alone cannot verify service responsiveness.
+Two VMs on different hosts report disk errors at the same time. A third VM uses different storage and works. What should you compare first?	Identify the affected disks’ common datastore and compare access to it from both hosts at the time of the errors.
+Do separate virtual disks on the same datastore give each guest access to the other guest’s private disk?	No. ESX controls which devices each VM can access. Sharing the storage container does not assign the other disk.
+Does adding a virtual network adapter to a VM increase the physical capacity for traffic leaving its host?	No. Traffic leaving the host still depends on the available physical network connections.
+An ESXi 8 server has spare CPU capacity and can read a VM’s files. Can it run the VM unchanged with virtual hardware version 22?	No. Version 22 requires ESX 9.0 or later. File access and free capacity cannot resolve the version mismatch.

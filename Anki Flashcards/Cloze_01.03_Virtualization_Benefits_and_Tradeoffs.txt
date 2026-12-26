@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:01.03_Virtualization_Benefits_and_Tradeoffs
+Resource {{c1::utilization}} measures the share of available capacity actually used over a given interval.
+Running VMs whose combined configured memory exceeds the physical memory available to them illustrate {{c1::memory overcommitment}}.
+Capacity kept free to absorb a demand spike or the loss of a host is called {{c1::headroom}}.
+Within a vSphere cluster, {{c1::Distributed Resource Scheduler (DRS)}} can improve placement by recommending or performing moves within existing capacity.
+Before claiming that fewer physical servers lower software costs, verify the {{c1::licensing terms}} for both the platform and the applications.

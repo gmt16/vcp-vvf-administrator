@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:07.03_Certificate_Trust_across_VVF_Components
+What four questions identify the trust relationship that must be repaired?	Which endpoint presents the certificate, which identity/SAN does the client use, which issuer chain must the client trust, and which consumer is failing the handshake?
+Why can a browser work while a VCF Operations adapter fails after a vCenter certificate change?	The browser and adapter can use different trust stores. Update or accept the new certificate/CA chain in the affected adapter, validate the connection, and confirm fresh data.
+What is the difference between replacing vCenter Machine SSL and replacing the VMCA signing certificate?	Machine SSL changes the vCenter HTTPS/API identity. VMCA replacement changes the issuing authority and can affect certificates already issued to ESX hosts, so it has broader scope.
+What must a CA-signed certificate match before it can be applied through Fleet Management?	It must match the component's active CSR and corresponding private key; using a certificate from a different CSR causes a public-key mismatch.
+Why must SANs be checked even when a CA already trusts the certificate?	Trust in the issuer does not establish endpoint identity. The SANs must include the FQDN, VIP, load-balancer name, or node names used by the client or precheck.
+What chain should be prepared for a custom certificate workflow?	Prepare the server leaf followed by the required intermediate CA certificates and, when the workflow requires it, the root CA. A leaf-only upload may prevent chain building.
+In vSphere Client, which certificate boundary is used for a vCenter HTTPS endpoint?	Use Administration > Certificate Management > Machine SSL. Keep VMCA root replacement separate unless the broader issuing-authority change is intended.
+What does a VMCA-issued ESX leaf that expires near the same date as VMCA indicate?	The issuer lifetime is limiting the leaf. Renewing the leaf alone cannot extend an expiring VMCA root; plan the CA change and dependent host certificates.
+What sequence surrounds standalone VCF Operations web-certificate installation?	Take the cluster Offline and wait for Offline, install the supported PEM bundle, then Bring Online and wait for Online.
+What does the standalone VCF Operations Admin UI web-certificate workflow not replace?	It replaces the external web certificate; it does not rotate internal platform certificates.
+Why can a direct certificate change leave Fleet Management with stale metadata?	Fleet inventory may not reconcile an out-of-band component change. Use the supported Fleet certificate workflow or trigger an inventory sync and verify the certificate details.
+A Logs certificate is trusted but node deployment rejects it. What should be checked first?	Compare the certificate SANs with every node and deployment FQDN used by the precheck. CA trust cannot fix a missing endpoint name.
+What evidence proves certificate trust and operation were restored?	Inspect the live certificate, issuer chain, SANs, expiry, and fingerprint; confirm service health; validate each affected consumer; and observe new metrics or a new test event.
+How does the Operations for Logs Microsoft CA issue change the decision between 9.0.0 and 9.0.1?	The intermediate-certificate collection issue is documented as resolved in 9.0.1. On 9.0.0, use the supported workaround or imported complete chain, or update after compatibility review.
+Why is repeating a successful vCenter certificate replacement a poor response when Fleet still shows VMCA root/intermediate labels?	In VCF Operations 9.0.x those display labels may remain VMCA after the external TLS leaf succeeds. Verify certificate details/live endpoint and Validate Connection instead of creating a duplicate task.

@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:05.03_Supervisor_Services
+A catalog tile does not prove {{c1::entitlement}}, {{c1::compatibility}}, {{c1::installation}} or {{c1::consumer usability}}.
+For the main compute outcomes, {{c1::VM Service}} produces a VM and {{c1::VKS}} produces a Kubernetes workload cluster; {{c1::Harbor}} provides image distribution.
+The Supervisor-scoped install operation requires an activated {{c1::Supervisor Service}} and an activated {{c1::service version}}.
+For an unknown-authority image error, inspect the {{c1::certificate chain presented by the intermediary}} and configure the supported {{c1::registry trust path}}; do not disable TLS validation.
+The exam baseline is {{c1::VVF 9.0}}; a VCF 9.1.2 Quickstart is {{c1::later-version context}}, not a VVF 9.0 prerequisite.

@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:02.05_Routine_vCenter_Administration
+A vCenter {{c1::inventory folder}} organizes compatible objects; a {{c2::resource pool}} applies CPU and memory allocation semantics.
+A permission assignment combines a {{c1::principal}}, {{c2::role}}, and inventory object, plus a {{c3::propagation}} choice.
+Acknowledging a vCenter alarm changes its handling state, but does not prove the underlying {{c1::condition}} was repaired.
+A backup schedule is configuration; a completed successful job is the {{c1::recovery point}} evidence used to evaluate the required RPO.
+For a 24-hour RPO, a last successful backup from 72 hours ago is {{c1::outside the requirement}}, even if the configured schedule is daily.

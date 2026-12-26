@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.04_Metrics_Properties_and_Logs
+In VCF Operations, monitored entities such as a VM, host, or datastore are represented as {{c1::objects}}.
+In Operations 9.0.x, vCenter host custom attributes are mapped to the {{c1::Custom Tag}} property.
+IOPS measures input/output {{c1::operations per second}}.
+Some Operations 9.0 diagnostic charts require both metric collection and {{c1::instance collection}} to be enabled.
+Log records can describe {{c1::successful activity as well as failures}}; they are not restricted to errors.

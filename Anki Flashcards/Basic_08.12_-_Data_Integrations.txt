@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.12_-_Data_Integrations
+In VCF Operations, how does installing a management pack differ from configuring an adapter instance?	The pack supplies an integration capability. The adapter instance configures a particular source connection and its collection settings.
+A vCenter account validation times out before authentication. Which network path and port should be tested?	Test the path from the VCF Operations collection node or appliance to the vCenter API over TCP 443, including DNS, routing and firewall rules.
+Why is a successful ping to vCenter from an administrator laptop insufficient evidence for a VCF Operations integration?	It tests a different path and does not prove that the Operations collection path can reach the source API or that authentication, authorization and collection work.
+If the same vCenter is already represented by an existing integration whose collection is stopped, what should you do before creating another adapter?	Identify the intended existing integration and start its collection, then verify incoming data. Do not create an unexplained duplicate.
+How should a managed VCF 9.0 component integration's system-created service account be treated differently from a standalone adapter credential?	Follow the managed-credential rotation or repair workflow; do not assume that a manually maintained source-password procedure applies.
+A standalone VCF Operations adapter reports invalid login immediately after its manually maintained source password changes. What should be repaired?	Update the stored integration credential, revalidate and verify collection recovery.
+A vCenter certificate renewal is followed by PKIX trust errors in VCF Operations. Which configuration needs investigation?	The trusted certificate configuration. Verify the replacement certificate and issuing chain, then repair trust and revalidate.
+A VCF Operations integration is read-only because you do not own its applied credentials. Endpoint authentication succeeds. What should you do?	Use the credential owner or the approved credential-management process; changing the endpoint password does not resolve ownership.
+Does hiding a cluster in a VCF Operations dashboard prove that the cluster is excluded from data collection?	No. Verify supported adapter controls, source permissions and actual discovered inventory; presentation filtering does not establish collection exclusion.
+A VCF Operations administrator sees current VM data, but a restricted analyst does not. Which boundary should be checked first?	The analyst's object permissions and presentation selections, before changing a collector that already supplies current data.
+A VCF Operations connection validates, but expected objects are missing. What should be compared?	Compare the intended endpoint and expected inventory with source visibility, discovery settings and elapsed collection time.
+What evidence distinguishes an existing VCF Operations object from an object with current measurements?	Recent sample timestamps for an applicable metric on that specific object. Inventory presence alone does not establish freshness.
+In VVF 9.0, does a healthy vCenter monitoring connection prove that license-management privileges are sufficient?	No. Licensing and plug-in functions have their own privilege requirements and need separate outcome verification.
+In VCF Operations 9.0, why can a vCenter object show No data receiving for its Supervisor adapter relationship without indicating a fault?	That relationship supports credential reuse; the Supervisor adapter does not collect data from that vCenter object.
+Which evidence belongs in an integration acceptance record?	Endpoint and collector identity, expected versus observed inventory, collection result and observation time, and recent sample timestamps; never the plaintext credential or a hidden dashboard as sole scope proof.

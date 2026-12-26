@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:07.03_Certificate_Trust_across_VVF_Components
+A certificate's {{c1::SAN}} must include the endpoint name used by the client; issuer trust alone does not repair a hostname mismatch.
+The vCenter HTTPS identity is managed at the {{c1::Machine SSL}} boundary; VMCA root replacement has broader impact.
+A Fleet-signed certificate must preserve a one-to-one match among the component's {{c1::CSR}}, public key, and private key.
+After a certificate change, fresh {{c1::metrics or a newly generated log event}} distinguish working communication from cached history.
+On Operations for Logs 9.0.0, do not assume the intermediate-chain fix from {{c1::9.0.1}}; use a supported workaround or update after compatibility review.

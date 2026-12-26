@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:07.02_VVF_Licensing
+In VVF 9.0 licensing, how does an entitlement differ from an allocation?	An entitlement establishes eligible subscription rights. An allocation selects entitled capacity for a particular VCF Operations instance or licensing use.
+In VVF 9.0, how does registering VCF Operations differ from assigning a primary license?	Registration associates Operations with the VCF Business Services console. Assignment applies an available primary license to the intended vCenter.
+For VVF 9.0 connected licensing, what must be able to reach the licensing service?	The VCF Operations appliance itself must have the required network path; a separate workstation reaching the portal is not enough.
+How does a VVF 9.0 isolated site obtain its initial license file?	Export the Operations registration request, upload it to the VCF Business Services console through an approved connected workstation, then import the returned license file into the originating Operations instance.
+In disconnected VVF 9.0 licensing, how do a registration request, a license file, and a usage file differ?	The registration request identifies the Operations instance for onboarding; the license file brings returned licensing information into Operations; the usage file reports ongoing consumption.
+A VVF 9.0 administrator has local Operations access but cannot use the VCF Business Services console. What prerequisite is missing?	The account needs the appropriate Broadcom Support Site ID or portal access; local Operations administration does not grant BSC permission.
+In Operations 9.0, vCenter collection is healthy but the vCenter is absent from licensing. What separate capability should be checked?	Check management activation and the licensing integration for the vCenter. Collection can succeed while activation or licensing prerequisites are missing.
+A VVF 9.0 license assignment fails after the vCenter administrator password changed. What is the next useful recovery sequence?	Update the stored vCenter integration credential in VCF Operations, restart collection, wait for a healthy status, and retry assignment.
+A VVF 9.0 allocation changed in the Business Services console, but local details are unchanged. What sequence updates the target?	Update licenses in Operations, reassign the intended primary license to the vCenter, and verify the changed license details in vCenter.
+Why can a VVF 9.0 local license expire before the subscription contract ends?	The installed license has a reporting and refresh horizon separate from the contract term. Verify usage submission and update the local license.
+How often must VVF 9.0 connected licensing usage and license data be refreshed?	At least once every 180 days; retain recent usage-report and successful-update evidence.
+What is the recurring disconnected-mode refresh sequence for VVF 9.0?	Export usage from Operations, upload it to the VCF Business Services console, download the updated license file, and import it locally within the reporting cycle.
+After assigning a VVF 9.0 primary license, what target-side evidence verifies success?	Inspect the intended vCenter's version 9+ licensing status and assigned details, compare consumption with applicable capacity, and investigate relevant alerts or refresh evidence.
+A VVF 9.0 instance reports demand of 144 cores against 128 allocated cores. What does a successful license-file import fail to establish?	It does not establish sufficient capacity. Resolve the 16-core shortfall through an appropriate allocation or entitlement change and recheck.
+Does using VCF Operations to license VVF 9.0 grant full VCF bundle entitlements?	No. The shared management mechanism does not expand the purchased VVF subscription rights; verify the applicable product and storage entitlements separately.

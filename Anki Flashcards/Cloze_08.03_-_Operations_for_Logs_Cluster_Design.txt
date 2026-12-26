@@ -1,0 +1,10 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.03_-_Operations_for_Logs_Cluster_Design
+The VCF Operations for Logs 9.0 sizing guidance specifies at least {{c1::three nodes}} in a cluster and {{c1::Medium or larger}} cluster-node configurations.
+The Small appliance configuration for VCF Operations for Logs 9.0 is intended for {{c1::demonstrations or test environments}}, rather than production.
+In the Logs 9.0.x appliance, ingestion distribution can be inspected under {{c1::Management → System Monitor → Statistics}}.
+Before sizing a logging deployment, measure event rate, daily volume, connection count and storage performance, and define the required {{c1::retention period}}.
+For specific vCenter 9.0 local files not covered by API integration or appliance syslog, consider {{c1::file-agent collection}}; preinstallation alone does not prove active collection.
+In VCF Operations for Logs 9.0.2, assigning the cluster to a collector group can make licensing {{c1::disappear or fail to synchronize}}; direct collection is the documented resolution.

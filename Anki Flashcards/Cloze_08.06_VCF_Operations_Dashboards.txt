@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.06_VCF_Operations_Dashboards
+A VCF Operations dashboard investigation should begin with the audience, operational question, object {{c1::scope}}, and time window.
+A provider sends selected context to a {{c1::receiver}} through a configured widget interaction.
+For a read-only authenticated group, leave {{c1::Allow editing}} disabled and test with a recipient account.
+To select environment-wide vSphere content in VCF Operations 9.x, expand {{c1::vCenter}} under Integrations and choose vSphere World.
+A blank dashboard chart is {{c1::missing evidence, not a measured zero}} until context, scope, and data availability are verified.

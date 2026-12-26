@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.07_-_Actionable_Alerts
+In VCF Operations 9.0, wait cycles filter persistence before {{c1::activation}}, while cancel cycles govern clearing after {{c1::the relevant condition clears}}.
+For accurate guest OS uptime reporting in the VCF Operations reboot-alert example, {{c1::VMware Tools}} must be installed and running in the target VM.
+A VCF Operations notification severity filter reduces the alert set; selecting the intended {{c1::recipients}} establishes who receives the message.
+In a VCF Operations alert timing estimate, cycles must be interpreted using the actual adapter {{c1::collection interval}}, rather than treated as seconds.
+When configuring a VCF Operations 9.0 email notification rule, the SMTP outbound instance should be {{c1::configured beforehand}}.

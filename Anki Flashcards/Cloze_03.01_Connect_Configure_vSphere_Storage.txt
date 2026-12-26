@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:03.01_Connect_Configure_vSphere_Storage
+A VMFS datastore is created on suitable {{c1::block storage}}, while an NFS datastore is mounted from a NAS {{c2::export}}.
+Before formatting a device for a new VMFS datastore, verify its {{c1::persistent identifier}} and capacity against the approved change record.
+In the traditional bound iSCSI design, eligible VMkernel interfaces and storage targets share the same {{c1::subnet and broadcast domain}}.
+For supported NFS 4.1 designs that require confidentiality, the privacy mode is {{c1::krb5p}}.
+A storage-ready acceptance test must verify host and datastore visibility plus a real {{c1::workload operation}}.

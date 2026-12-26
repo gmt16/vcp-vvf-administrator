@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.13_-_Observe_vSAN_through_VCF_Storage_Operations
+A vSAN health score is a {{c1::triage signal}}, not a workload latency measurement.
+For 28 TiB of raw free space and 18 TiB of enabled reserves, planning headroom above those reserves is {{c1::10 TiB}}.
+With similar IOPS, doubled throughput can indicate that the average completed operation transferred {{c1::more data}}.
+Use {{c1::Troubleshooting}} for a production symptom and {{c2::Benchmarking}} for a new cluster before production.
+After enabling a missing metric, wait for {{c1::fresh collection cycles}}; the change cannot reconstruct the earlier uncollected interval.

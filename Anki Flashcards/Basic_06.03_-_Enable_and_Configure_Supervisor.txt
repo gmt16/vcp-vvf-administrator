@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:06.03_-_Enable_and_Configure_Supervisor
+In VVF 9.0, does enabling Supervisor also create an application VKS cluster?	No. Supervisor provides the platform control plane; a VKS workload cluster is a separate consumer that must be provisioned.
+What cluster lifecycle mode is required for the integrated Foundation Load Balancer path in vSphere Supervisor 9.x?	The target cluster must use vSphere Lifecycle Manager single-image management.
+Who provisions and manages Foundation Load Balancer appliances during Supervisor activation?	vCenter provisions and manages the FLB VMs. They are system appliances outside the Kubernetes clusters; do not manually edit their internals.
+In VVF 9.0, why should Supervisor release images and VKS workload images use distinct library assignments?	They serve different consumers and contain different image types. Assigning workload images to Supervisor lifecycle management can cause malformed-image errors.
+A Supervisor 9.x activation wizard reports a management range overlapping itself. What should be checked before using the stale-state remedy?	Verify actual address use and the reported cluster identity. If no real conflict exists and the documented condition matches, use the supported WCP service restart procedure and retry after the service is healthy.
+An application VIP is reachable from clients, but FLB cannot reach worker backend ports. Which network path needs investigation?	The FLB-to-worker backend path, including routing and firewall rules. Frontend reachability does not prove backend connectivity.
+Why can VKS node admission fail even when current cluster CPU utilization is low?	Existing reservations and HA admission requirements can leave insufficient allocatable capacity. Inspect reservations and requested VM classes, not utilization alone.
+Why must Supervisor namespace acceptance be tested with the intended developer identity?	Successful administrator access does not prove that the developer has the required namespace permissions.
+A healthy Supervisor cannot provision a VM because its namespace offers no VM class. What is the targeted correction?	Assign an approved VM class to the namespace and retry the request. Increasing platform VM size or namespace quota does not expose a class.
+Does successful placement of Supervisor control-plane VMs prove that a namespace can provision application storage?	No. The namespace needs appropriate assigned storage choices, usable capacity and successful volume provisioning.
+Which diagnostic bundle matches a Supervisor infrastructure failure rather than a failure confined to one VKS cluster?	A Workload Management support bundle covers Supervisor infrastructure. A workload-cluster bundle covers the particular VKS cluster.
+Why should single-host Edge HA and sizing exceptions not be copied into a multi-host VVF Supervisor design?	They reflect a different failure model and resource footprint. Retain the multi-host design's availability requirements and verify the applicable entitlement.
+A Supervisor 9.0 deployment reports a missing library after that library was deleted. What configuration should be inspected?	Inspect the Supervisor's library association for an orphaned reference. Use the supported unassignment or build-specific fix rather than deleting more libraries.
+What must be verified beyond attaching a content library before handing a Supervisor to a VKS consumer?	Verify usable compatible release images and successful reconciliation of the required service. Library attachment alone does not establish either.
+What practical test strengthens a VVF 9.0 Supervisor handoff beyond healthy system VMs and successful login?	Submit a disposable consumer request with the intended identity and resource choices, and verify its resulting state. For VKS, also check storage provisioning and the application endpoint when those are in scope.

@@ -1,0 +1,176 @@
+# Only the reviewed course files are public.
+*
+!/.gitignore
+!/01 - Understanding Virtualization/
+!/01 - Understanding Virtualization/01.01 - Explain How Virtualization Separates Workloads from Physical Hardware.html
+!/01 - Understanding Virtualization/01.02 - Match Virtualization to Workload Scenarios.html
+!/01 - Understanding Virtualization/01.03 - Evaluate the Benefits and Tradeoffs of Virtualization.html
+!/02 - Deploying and Managing vSphere Compute/
+!/02 - Deploying and Managing vSphere Compute/02.01 - Install and Configure ESX and vCenter for VVF.html
+!/02 - Deploying and Managing vSphere Compute/02.02 - Build and Configure a vSphere Compute Cluster.html
+!/02 - Deploying and Managing vSphere Compute/02.03 - Provision and Configure Virtual Machines.html
+!/02 - Deploying and Managing vSphere Compute/02.04 - Administer Existing Virtual Machines with vCenter.html
+!/02 - Deploying and Managing vSphere Compute/02.05 - Perform Routine vCenter Administration.html
+!/02 - Deploying and Managing vSphere Compute/02.06 - Organize and Distribute Deployment Content with Content Libraries.html
+!/02 - Deploying and Managing vSphere Compute/02.07 - Apply Encryption to Protect Workloads and Infrastructure.html
+!/02 - Deploying and Managing vSphere Compute/02.08 - Allocate CPU and Memory with Resource Pools.html
+!/02 - Deploying and Managing vSphere Compute/02.09 - Manage a Multi-VM Application with a vSphere vApp.html
+!/03 - Configuring vSphere Storage and vSAN/
+!/03 - Configuring vSphere Storage and vSAN/03.01 - Connect and Configure Storage for vSphere Workloads.html
+!/03 - Configuring vSphere Storage and vSAN/03.02 - Choose between vSAN ESA and OSA for a Scenario.html
+!/03 - Configuring vSphere Storage and vSAN/03.03 - Prepare and Deploy a vSAN Cluster.html
+!/03 - Configuring vSphere Storage and vSAN/03.04 - Create and Apply vSAN Policies for Workload Requirements.html
+!/03 - Configuring vSphere Storage and vSAN/03.05 - Select vSAN Data Protection and Availability Options.html
+!/03 - Configuring vSphere Storage and vSAN/03.06 - Explain vSAN Capacity Efficiency Choices.html
+!/03 - Configuring vSphere Storage and vSAN/03.07 - Design and Verify Gold, Silver, and Bronze vSAN Storage Policies.html
+!/04 - Understanding VVF Networking/
+!/04 - Understanding VVF Networking/04.01 - Select VVF Network Components for a Scenario.html
+!/04 - Understanding VVF Networking/04.02 - Validate VLANs, Uplink Failover, and VMkernel Connectivity.html
+!/05 - Understanding Supervisor and Kubernetes Services/
+!/05 - Understanding Supervisor and Kubernetes Services/05.01 - Explain Supervisor Architecture and Security Boundaries.html
+!/05 - Understanding Supervisor and Kubernetes Services/05.02 - Compare Supervisor Topologies and Infrastructure Dependencies.html
+!/05 - Understanding Supervisor and Kubernetes Services/05.03 - Distinguish Built-in and Optional Supervisor Services.html
+!/05 - Understanding Supervisor and Kubernetes Services/05.04 - Explain VKS Provisioning and Administration Workflows.html
+!/06 - Deploying the VVF Platform/
+!/06 - Deploying the VVF Platform/06.01 - Identify the Building Blocks of a VVF Environment.html
+!/06 - Deploying the VVF Platform/06.02 - Explain an End-to-End VVF Deployment Scenario.html
+!/06 - Deploying the VVF Platform/06.03 - Enable and Configure Supervisor on a Cluster.html
+!/07 - Managing VVF Access and Lifecycle/
+!/07 - Managing VVF Access and Lifecycle/07.01 - Configure Identity and Permissions across VVF.html
+!/07 - Managing VVF Access and Lifecycle/07.02 - Configure and Verify VVF Licensing.html
+!/07 - Managing VVF Access and Lifecycle/07.03 - Maintain Certificate Trust across VVF Components.html
+!/07 - Managing VVF Access and Lifecycle/07.04 - Plan and Execute VVF Lifecycle Maintenance.html
+!/08 - Operating VVF with VCF Operations and Logs/
+!/08 - Operating VVF with VCF Operations and Logs/08.01 - Choose Operations and Logging Tools for an Operational Need.html
+!/08 - Operating VVF with VCF Operations and Logs/08.02 - Explain VCF Operations Cluster Roles and Deployment Choices.html
+!/08 - Operating VVF with VCF Operations and Logs/08.03 - Explain VCF Operations for Logs Cluster Roles and Deployment Choices.html
+!/08 - Operating VVF with VCF Operations and Logs/08.04 - Distinguish Measurements, Object Attributes, and Log Records.html
+!/08 - Operating VVF with VCF Operations and Logs/08.05 - Build Tailored Views and Reports in VCF Operations.html
+!/08 - Operating VVF with VCF Operations and Logs/08.06 - Build and Share VCF Operations Dashboards.html
+!/08 - Operating VVF with VCF Operations and Logs/08.07 - Configure Actionable Alerts in VCF Operations.html
+!/08 - Operating VVF with VCF Operations and Logs/08.08 - Investigate Log Events from VCF Operations.html
+!/08 - Operating VVF with VCF Operations and Logs/08.09 - Build and Share Dashboards in VCF Operations for Logs.html
+!/08 - Operating VVF with VCF Operations and Logs/08.10 - Analyze Records with Explore Logs.html
+!/08 - Operating VVF with VCF Operations and Logs/08.11 - Configure Cost and Price Models in VCF Operations.html
+!/08 - Operating VVF with VCF Operations and Logs/08.12 - Configure Data Integrations in VCF Operations.html
+!/08 - Operating VVF with VCF Operations and Logs/08.13 - Observe vSAN through VCF Storage Operations.html
+!/08 - Operating VVF with VCF Operations and Logs/08.14 - Configure Policy Behavior in VCF Operations.html
+!/08 - Operating VVF with VCF Operations and Logs/08.15 - Monitor Applications in VCF Operations.html
+!/08 - Operating VVF with VCF Operations and Logs/08.16 - Enable and Validate Service Discovery in VCF Operations.html
+!/08 - Operating VVF with VCF Operations and Logs/08.17 - Assess Security Configuration and Compliance in VCF Operations.html
+!/08 - Operating VVF with VCF Operations and Logs/08.18 - Connect VVF Components to the Operations and Logging Environment.html
+!/09 - Consuming Services and Automating Operations/
+!/09 - Consuming Services and Automating Operations/09.01 - Explain How to Deploy Supervisor-based Services in VVF.html
+!/09 - Consuming Services and Automating Operations/09.02 - Select Automation Scenarios for VCF Operations Orchestrator.html
+!/Anki Flashcards/
+!/Anki Flashcards/Basic_01.01_Virtualization_and_Physical_Hardware.txt
+!/Anki Flashcards/Basic_01.02_Virtualization_Workload_Scenarios.txt
+!/Anki Flashcards/Basic_01.03_Virtualization_Benefits_and_Tradeoffs.txt
+!/Anki Flashcards/Basic_02.01_Install_Configure_ESX_vCenter_VVF.txt
+!/Anki Flashcards/Basic_02.02_vSphere_Compute_Cluster.txt
+!/Anki Flashcards/Basic_02.03_Provision_and_Configure_Virtual_Machines.txt
+!/Anki Flashcards/Basic_02.04_Administer_Existing_VMs_vCenter.txt
+!/Anki Flashcards/Basic_02.05_Routine_vCenter_Administration.txt
+!/Anki Flashcards/Basic_02.06_Content_Libraries.txt
+!/Anki Flashcards/Basic_02.07_Encryption_Workloads_and_Infrastructure.txt
+!/Anki Flashcards/Basic_02.08_-_CPU_and_Memory_Resource_Pools.txt
+!/Anki Flashcards/Basic_02.09_-_Multi-VM_vApp.txt
+!/Anki Flashcards/Basic_03.01_Connect_Configure_vSphere_Storage.txt
+!/Anki Flashcards/Basic_03.02_vSAN_ESA_vs_OSA.txt
+!/Anki Flashcards/Basic_03.03_Prepare_and_Deploy_a_vSAN_Cluster.txt
+!/Anki Flashcards/Basic_03.04_vSAN_Policies.txt
+!/Anki Flashcards/Basic_03.05_vSAN_Protection_and_Availability.txt
+!/Anki Flashcards/Basic_03.06_vSAN_Capacity_Efficiency.txt
+!/Anki Flashcards/Basic_03.07_-_vSAN_Storage_Policy_Tiers.txt
+!/Anki Flashcards/Basic_04.01_VVF_Network_Components.txt
+!/Anki Flashcards/Basic_04.02_VLAN_Failover_VMkernel.txt
+!/Anki Flashcards/Basic_05.01_Supervisor_Architecture_and_Security.txt
+!/Anki Flashcards/Basic_05.02_Supervisor_Topologies.txt
+!/Anki Flashcards/Basic_05.03_Supervisor_Services.txt
+!/Anki Flashcards/Basic_05.04_VKS_Provisioning_and_Administration.txt
+!/Anki Flashcards/Basic_06.01_-_VVF_Building_Blocks.txt
+!/Anki Flashcards/Basic_06.02_-_End-to-End_VVF_Deployment.txt
+!/Anki Flashcards/Basic_06.03_-_Enable_and_Configure_Supervisor.txt
+!/Anki Flashcards/Basic_07.01_Identity_and_Permissions_across_VVF.txt
+!/Anki Flashcards/Basic_07.02_VVF_Licensing.txt
+!/Anki Flashcards/Basic_07.03_Certificate_Trust_across_VVF_Components.txt
+!/Anki Flashcards/Basic_07.04_VVF_Lifecycle_Maintenance.txt
+!/Anki Flashcards/Basic_08.01_Operations_and_Logging_Tools.txt
+!/Anki Flashcards/Basic_08.02_VCF_Operations_Cluster_Roles.txt
+!/Anki Flashcards/Basic_08.03_-_Operations_for_Logs_Cluster_Design.txt
+!/Anki Flashcards/Basic_08.04_Metrics_Properties_and_Logs.txt
+!/Anki Flashcards/Basic_08.05_Views_and_Reports.txt
+!/Anki Flashcards/Basic_08.06_VCF_Operations_Dashboards.txt
+!/Anki Flashcards/Basic_08.07_-_Actionable_Alerts.txt
+!/Anki Flashcards/Basic_08.08_-_Investigate_Log_Events.txt
+!/Anki Flashcards/Basic_08.09_-_Build_and_Share_Dashboards_in_VCF_Operations_for_Logs.txt
+!/Anki Flashcards/Basic_08.10_Explore_Logs.txt
+!/Anki Flashcards/Basic_08.11_Cost_and_Price_Models.txt
+!/Anki Flashcards/Basic_08.12_-_Data_Integrations.txt
+!/Anki Flashcards/Basic_08.13_-_Observe_vSAN_through_VCF_Storage_Operations.txt
+!/Anki Flashcards/Basic_08.14_-_VCF_Operations_Policies.txt
+!/Anki Flashcards/Basic_08.15_-_Monitor_Applications_in_VCF_Operations.txt
+!/Anki Flashcards/Basic_08.16_-_Service_Discovery_in_VCF_Operations.txt
+!/Anki Flashcards/Basic_08.17_-_Security_Configuration_and_Compliance.txt
+!/Anki Flashcards/Basic_08.18_VVF_Operations_and_Logs_Integrations.txt
+!/Anki Flashcards/Basic_09.01_Supervisor_Service_Deployment.txt
+!/Anki Flashcards/Basic_09.02_-_Orchestrator_Use_Cases.txt
+!/Anki Flashcards/Cloze_01.01_Virtualization_and_Physical_Hardware.txt
+!/Anki Flashcards/Cloze_01.02_Virtualization_Workload_Scenarios.txt
+!/Anki Flashcards/Cloze_01.03_Virtualization_Benefits_and_Tradeoffs.txt
+!/Anki Flashcards/Cloze_02.01_Install_Configure_ESX_vCenter_VVF.txt
+!/Anki Flashcards/Cloze_02.02_vSphere_Compute_Cluster.txt
+!/Anki Flashcards/Cloze_02.03_Provision_and_Configure_Virtual_Machines.txt
+!/Anki Flashcards/Cloze_02.04_Administer_Existing_VMs_vCenter.txt
+!/Anki Flashcards/Cloze_02.05_Routine_vCenter_Administration.txt
+!/Anki Flashcards/Cloze_02.06_Content_Libraries.txt
+!/Anki Flashcards/Cloze_02.07_Encryption_Workloads_and_Infrastructure.txt
+!/Anki Flashcards/Cloze_02.08_-_CPU_and_Memory_Resource_Pools.txt
+!/Anki Flashcards/Cloze_02.09_-_Multi-VM_vApp.txt
+!/Anki Flashcards/Cloze_03.01_Connect_Configure_vSphere_Storage.txt
+!/Anki Flashcards/Cloze_03.02_vSAN_ESA_vs_OSA.txt
+!/Anki Flashcards/Cloze_03.03_Prepare_and_Deploy_a_vSAN_Cluster.txt
+!/Anki Flashcards/Cloze_03.04_vSAN_Policies.txt
+!/Anki Flashcards/Cloze_03.05_vSAN_Protection_and_Availability.txt
+!/Anki Flashcards/Cloze_03.06_vSAN_Capacity_Efficiency.txt
+!/Anki Flashcards/Cloze_03.07_-_vSAN_Storage_Policy_Tiers.txt
+!/Anki Flashcards/Cloze_04.01_VVF_Network_Components.txt
+!/Anki Flashcards/Cloze_04.02_VLAN_Failover_VMkernel.txt
+!/Anki Flashcards/Cloze_05.01_Supervisor_Architecture_and_Security.txt
+!/Anki Flashcards/Cloze_05.02_Supervisor_Topologies.txt
+!/Anki Flashcards/Cloze_05.03_Supervisor_Services.txt
+!/Anki Flashcards/Cloze_05.04_VKS_Provisioning_and_Administration.txt
+!/Anki Flashcards/Cloze_06.01_-_VVF_Building_Blocks.txt
+!/Anki Flashcards/Cloze_06.02_-_End-to-End_VVF_Deployment.txt
+!/Anki Flashcards/Cloze_06.03_-_Enable_and_Configure_Supervisor.txt
+!/Anki Flashcards/Cloze_07.01_Identity_and_Permissions_across_VVF.txt
+!/Anki Flashcards/Cloze_07.02_VVF_Licensing.txt
+!/Anki Flashcards/Cloze_07.03_Certificate_Trust_across_VVF_Components.txt
+!/Anki Flashcards/Cloze_07.04_VVF_Lifecycle_Maintenance.txt
+!/Anki Flashcards/Cloze_08.01_Operations_and_Logging_Tools.txt
+!/Anki Flashcards/Cloze_08.02_VCF_Operations_Cluster_Roles.txt
+!/Anki Flashcards/Cloze_08.03_-_Operations_for_Logs_Cluster_Design.txt
+!/Anki Flashcards/Cloze_08.04_Metrics_Properties_and_Logs.txt
+!/Anki Flashcards/Cloze_08.05_Views_and_Reports.txt
+!/Anki Flashcards/Cloze_08.06_VCF_Operations_Dashboards.txt
+!/Anki Flashcards/Cloze_08.07_-_Actionable_Alerts.txt
+!/Anki Flashcards/Cloze_08.08_-_Investigate_Log_Events.txt
+!/Anki Flashcards/Cloze_08.09_-_Build_and_Share_Dashboards_in_VCF_Operations_for_Logs.txt
+!/Anki Flashcards/Cloze_08.10_Explore_Logs.txt
+!/Anki Flashcards/Cloze_08.11_Cost_and_Price_Models.txt
+!/Anki Flashcards/Cloze_08.12_-_Data_Integrations.txt
+!/Anki Flashcards/Cloze_08.13_-_Observe_vSAN_through_VCF_Storage_Operations.txt
+!/Anki Flashcards/Cloze_08.14_-_VCF_Operations_Policies.txt
+!/Anki Flashcards/Cloze_08.15_-_Monitor_Applications_in_VCF_Operations.txt
+!/Anki Flashcards/Cloze_08.16_-_Service_Discovery_in_VCF_Operations.txt
+!/Anki Flashcards/Cloze_08.17_-_Security_Configuration_and_Compliance.txt
+!/Anki Flashcards/Cloze_08.18_VVF_Operations_and_Logs_Integrations.txt
+!/Anki Flashcards/Cloze_09.01_Supervisor_Service_Deployment.txt
+!/Anki Flashcards/Cloze_09.02_-_Orchestrator_Use_Cases.txt
+!/Exams/
+!/Exams/exam-001.html
+!/Exams/exam-002.html
+!/Exams/exam-003.html
+!/LICENSE.md
+!/README.md
+!/index.html

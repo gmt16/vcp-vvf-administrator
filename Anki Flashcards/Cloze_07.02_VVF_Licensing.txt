@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:07.02_VVF_Licensing
+For VVF 9.0 platform licensing, subscription-based license files replace legacy {{c1::25-character license keys}}.
+After deployment or upgrade, VCF Operations 9.0 can initially operate in evaluation mode for up to {{c1::90 days}}.
+VVF 9.0 licensing requires usage reporting and license updates at least once every {{c1::180 days}}, including in disconnected mode.
+During connected registration for VVF 9.0, paste the BSC-provided {{c1::activation code}} into VCF Operations to complete the exchange and start the license download.
+The VVF 9.0 assignment sequence applies the {{c1::primary license}} before applicable add-on licenses; VVF 9.1 License Server guidance is later-version context.

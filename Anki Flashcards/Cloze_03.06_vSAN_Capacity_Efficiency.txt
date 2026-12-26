@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:03.06_vSAN_Capacity_Efficiency
+In a vSAN storage policy, Object Space Reservation below {{c1::100%}} postpones some backing allocation; it does not eliminate future growth.
+In vSAN ESA 9.0, compression is enabled by default and can be disabled for selected objects through a {{c1::storage policy}}.
+In OSA, deduplication matching is limited to the {{c1::disk-group}} domain even when the service is configured cluster-wide.
+For the simplified ESA 4+1 example, a measured 2:1 reduction is applied before the {{c1::5/4}} protection multiplier.
+Operations Reserve preserves capacity for {{c1::transient vSAN work}}, while Host Rebuild Reserve preserves headroom for a host loss.

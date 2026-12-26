@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.10_Explore_Logs
+In the integrated VCF Operations 9.0 main search box, words separated by spaces use logical {{c1::AND}}.
+To request an exact phrase in the VCF Operations 9.0 log search box, enclose it in {{c1::quotation marks}}.
+In a VCF Operations log search glob, * matches zero or more characters and ? matches {{c1::exactly one character}}.
+To create a structured field from selected message text in VCF Operations 9.0, choose {{c1::Extract Field}}.
+The integrated VCF Operations 9.0 Saved Queries card is under Infrastructure Operations → {{c1::Configurations}}.

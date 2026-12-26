@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:07.04_VVF_Lifecycle_Maintenance
+In VVF 9.0, how are vCenter and ESX patched when integrated Fleet lifecycle management is unavailable?	Use the component workflows: vCenter appliance patching and vSphere Lifecycle Manager Images for ESX.
+When planning a VVF upgrade, how does upgrade-path support differ from interoperability?	Upgrade-path support establishes whether a source version can reach a target. Interoperability establishes whether particular component versions can operate together.
+Why is checking only the ESX base version insufficient when preparing a vLCM image?	Vendor add-ons, components, drivers and applicable firmware integration must also form a supported combination for the hardware.
+A VVF host update requires evacuation, but a critical VM cannot migrate because of a device dependency. What must the plan resolve first?	Arrange a tested workaround or an approved workload outage before remediating that host.
+Does the VCF 9.0 major/minor upgrade sequence establish an absolute order for every routine patch?	No. For patches, follow package-specific prerequisites and keep the environment compatible throughout the change.
+When using snapshots to recover linked vCenter nodes in Enhanced Linked Mode, what consistency rule applies?	Take coordinated offline snapshots of all linked nodes. Restore the consistent set before powering the nodes on.
+Why is reverting only a vCenter VM snapshot insufficient as the recovery plan for a Supervisor/VKS environment?	It does not recover the Supervisor control-plane VMs. Include the supported file-based backup and recovery procedure.
+In vCenter appliance patching, how do Stage Only and Stage and Install differ?	Stage Only prepares the payload for later installation. Stage and Install also applies the selected update.
+A VVF 9.0 vCenter cannot retrieve online updates. Which repository-related evidence should be checked?	Check network/proxy reachability, entitlement and the token-bearing specified URL appropriate to the installed release.
+In vLCM, how do a compliance check and remediation differ?	The check compares installed software with the desired image. Remediation applies the changes needed to reach that image.
+A vLCM target image contains an older third-party component than the host. Why might remediation stop?	The image can imply an unsupported component downgrade. Compare versions and select a supported image combination before retrying.
+What availability tradeoff does vSAN Ensure accessibility make during host maintenance?	It preserves object access by moving necessary data, but some objects can have reduced redundancy.
+Why must vSAN data evacuation be checked separately from VM migration before host maintenance?	A VM can execute on another host while storage components still reside on the host being serviced.
+A vSAN maintenance task fails before it can evaluate the cluster. What should be checked first?	Check vSAN peer connectivity, object or cluster health, and resynchronization state before retrying Ensure accessibility or Full data migration.
+During a later-version VCF Operations 9.0.2 manual PAK update, what should happen if the Admin UI stalls?	Stop and diagnose cluster state and node credentials; keep signature checking enabled and use the documented recovery path rather than bypassing the signature check.

@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.09_-_Build_and_Share_Dashboards_in_VCF_Operations_for_Logs
+Where would you look for a packaged vSAN log dashboard in VVF 9.0?	Open the VCF Operations for Logs appliance and inspect its content-pack dashboards. The integrated Analyze page provides a separate way to investigate the logs.
+A team needs a custom dashboard specifically on the Logs appliance. What must you verify before following a classic dashboard procedure?	Check the installed dashboard controls and sharing scope. A group grant in VCF Operations does not establish the same access on the appliance.
+An appliance offers only an all-users sharing option. How should you handle a request restricted to one team?	Keep the draft private. Verify a supported restriction on the appliance or agree on an integrated Operations dashboard shared with the designated group.
+What evidence should you gather before turning a log query into a dashboard widget?	Inspect known matching records and record the interval, time zone, source filters and expected counts. Verify that the intended grouping field is populated.
+A VCF Operations 9.0 query is saved but the custom dashboard is empty. How do you connect the two?	Add a Log Analysis widget, open its editor and select the saved query in Query Details. Set the aggregation and visualization, then save the changes.
+Which chart design in VCF Operations 9.0 helps locate a spike on one of two servers?	Use a time series of event counts grouped by hostname. This separates the servers and shows when their counts changed.
+Why might the sum of each server’s distinct request counts overstate the service total?	One request can appear on both servers. Count distinct verified request identifiers across the combined records without grouping by server.
+After grouping log messages by hostname, one server disappears. What should you inspect first?	Check whether the underlying records contain the expected hostname field and values. Compare the records before and after testing field presence.
+A dashboard shows no messages for yesterday’s outage but the query still returns them. The widget shows Last hour. What should you do first?	Match the widget to the fixed incident window and time zone. Check whether it follows Dashboard Time before comparing results.
+How can you give one Operations group read access to a dashboard in VCF 9.0?	In Dashboards → Manage, open Manage Dashboard Sharing and drag the dashboard to the group. Leave Editable cleared and check for broader grants.
+A viewer can edit a dashboard even though the intended Operations group lacks editing rights. What should you inspect?	Check overlapping group memberships and the editing grants on each shared group. Retest using the viewer’s account.
+A dashboard must require sign-in. Why is a one-day unauthenticated URL still unsuitable?	Anyone with the working link can use it without signing in during that day. Use authenticated group access and check for existing public links.
+How do you verify removal of an integrated dashboard URL in VCF Operations 9.0?	Use Unshare Link, enter the URL and choose Unshare. Retest the old link from a signed-out session.
+How do you test a team-only, read-only dashboard after sharing it?	Verify a member can see the expected data and cannot edit. Check that an unrelated account has no unintended access.
+Two analysts see different totals on the same dashboard. What should they compare before changing log collection?	Compare the effective time interval, filters, aggregation, grouping and authorized data scope under each account.

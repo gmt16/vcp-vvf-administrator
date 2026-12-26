@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:07.04_VVF_Lifecycle_Maintenance
+Under vCenter 9.0, legacy baselines cannot patch {{c1::ESX 9.x hosts}}; use vLCM Images for that host workflow.
+Upgrade-path support and interoperability are separate checks: {{c1::path support}} proves the source can reach the target, while interoperability proves versions can operate together.
+During vSAN host maintenance, {{c1::Ensure accessibility}} can preserve access while leaving some objects with reduced redundancy.
+Before Ensure accessibility or Full data migration, confirm {{c1::healthy vSAN peer connectivity}} so the cluster can evaluate evacuation safely.
+For the documented VCF Operations 9.0.2 manual PAK update, leave {{c1::Ignore the PAK File Signature Checking}} clear.

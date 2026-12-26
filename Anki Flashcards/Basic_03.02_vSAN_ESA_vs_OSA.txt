@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:03.02_vSAN_ESA_vs_OSA
+What is the central physical-organization difference between vSAN OSA and ESA?	OSA uses disk groups with separate cache and capacity roles. ESA uses a single-tier storage pool without an OSA-style dedicated cache disk.
+Why does an all-flash inventory not prove that a vSAN cluster uses ESA?	All-flash OSA is also a supported architectural shape when its configuration is qualified. Media type alone does not identify the architecture.
+What does ESA require before a new vSAN 9.0 deployment can be recommended?	The exact server, device, firmware, driver, processor, memory, network, and target-release combination must be supported; the workload and capacity plan must also fit.
+Why is an NVMe label insufficient for approving an ESA design?	NVMe describes an interface or device type, not the complete certified server and device combination. Check the target-release Compatibility Guide and applicable ReadyNode profile.
+When can ESA be the stronger recommendation for a new VVF 9.0 cluster?	When the hardware and release are qualified, the workload benefits from the modern flash-oriented architecture, and there is no existing OSA data or hardware-reuse penalty to preserve.
+When can staying with supported OSA be the better immediate recommendation?	When an existing OSA estate meets the workload requirements and reuse, budget, or migration constraints make a new ESA target unjustified for the current decision.
+What is the significance of ESA supporting only all-flash deployments?	A scenario proposing magnetic capacity devices is describing hybrid OSA, not ESA. The architecture and hardware layout must match the selected design.
+What does a vSphere 9.0 software upgrade do to an existing OSA layout?	It can update the software while preserving OSA if the configuration remains supported; it does not convert OSA disk groups into an ESA storage pool.
+Is in-place OSA-to-ESA conversion supported in the vSphere 9.0 baseline?	No. A transition requires a planned new ESA target or rebuild plus supported data and workload movement.
+What must be validated before moving workloads from OSA to a new ESA target?	Validate target hardware and release support, policy and usable capacity, network readiness, recovery points, migration capacity, and the rollback boundary.
+Why should the OSA source remain available until ESA acceptance checks pass?	Keeping the source preserves a recovery boundary while target object health, policy compliance, datastore access, capacity, and workload behavior are verified.
+What does the Compatibility Guide contribute to an ESA-versus-OSA decision?	It provides release-aware evidence for the exact server, device, firmware, driver, and architecture combination. It does not replace workload sizing or acceptance testing.
+How should a 4Kn SSD claim be interpreted in the VVF 9.0 context taught here?	The vSphere 9.0 core-storage note identifies 4Kn NVMe support for ESA and states that OSA does not support 4Kn SSDs. This is release-specific evidence, not proof that every NVMe device is ESA-qualified.
+Why are storage policy and architecture separate decisions?	Architecture describes the data path and device organization. The VM storage policy describes protection and capacity requirements for an object; ESA alone does not promise a particular resilience result.
+What is the correct response when a scenario only says that a cluster is “ESA-ready”?	Treat the phrase as an unverified claim. Request exact compatibility evidence, profile resources, workload requirements, capacity calculations, and migration or deployment acceptance criteria.

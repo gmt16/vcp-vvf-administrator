@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:03.04_vSAN_Policies
+In vSAN 9.0, how do datastore compatibility and object compliance differ?	Compatibility identifies a datastore that can support a policy. Compliance describes whether an entity currently satisfies its assigned policy.
+A vSAN 9.0 database has protected data disks but an unprotected log disk. Why is the storage design incomplete?	The application depends on all required disks. A failure affecting the unprotected log disk can defeat availability even when the data disks remain protected.
+Why can several vSAN hosts in one configured rack fault domain fail to satisfy a policy requiring multiple independent domains?	Hosts in the same domain share a modeled failure boundary. They do not count as separate independent rack failure domains.
+A healthy four-host standard ESA 9.0 cluster must tolerate one host failure with less capacity than two-copy RAID-1. Which policy layout fits?	FTT=1 with RAID-5. ESA uses its 2+1 layout for this cluster size, with approximately 1.5 times the written data size before other overhead and data reduction.
+Why does meeting the minimum vSAN host count for a policy not guarantee full protection can be rebuilt after a host fails?	The remaining hosts may lack the independent placement resources or capacity needed to restore the requested redundancy.
+Why must a vSAN RAID-5 or RAID-6 policy target an all-flash storage tier?	vSAN erasure-coding policy validation requires an all-flash target. A No Preference storage tier can prevent the policy from validating, so set All-Flash when the rule requires RAID-5/6.
+What happens to existing manually assigned VM storage policies when ESA Auto-Policy Management is enabled?	They remain assigned until an administrator explicitly changes them. Creating a cluster-specific default does not replace existing manual assignments.
+Where do you begin creating a vSAN VM storage policy in the vSphere Client?	Open Menu > Policies and Profiles > VM Storage Policies > Create, then enable rules for vSAN storage and define the required settings.
+What storage evidence should be collected before accepting a vSAN 9.0 policy rollout?	Verify the intended policy on VM home and required disks, current compliance, healthy relevant objects and completed conversion. Also verify workload access and adequate remaining capacity.
+Why can a vSAN policy conversion require extra free space even when its final layout saves capacity?	Old and new layouts can coexist until cutover. Check temporary capacity and use a monitored pilot followed by batches.
+A vSAN policy was edited but its latest rules were not applied. How should an Out of date status be addressed?	Review and reapply the intended policy revision, wait for convergence and check compliance again. Check Compliance alone does not apply the deferred revision.
+A VM remains readable after a vSAN host failure but is Noncompliant with FTT=1. What does that mean?	Data is accessible, but the assigned resilience is not currently satisfied. Investigate missing components, placement resources, capacity and resynchronization.
+A standard vSAN cluster lists six hosts, but one contributes no storage. Why can FTT=2 RAID-6 provisioning fail?	Standard RAID-6 placement needs at least six contributing storage hosts. Inventory entries alone do not satisfy the placement requirement.
+Does enabling Force provisioning establish the requested vSAN failure tolerance when resources are insufficient?	No. It can permit provisioning despite unsatisfied rules, but it cannot supply missing resources or prove compliance.
+After the number of available ESA storage hosts changes, why should an administrator check resynchronization instead of assuming every RAID-5 object has already changed layout?	Adaptive RAID-5 conversion can wait for a 24-hour timer and then run as resynchronization. The host-count change alone is not proof that every object has been relaid out.

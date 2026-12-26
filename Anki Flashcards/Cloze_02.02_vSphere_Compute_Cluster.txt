@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:02.02_vSphere_Compute_Cluster
+A vSphere cluster coordinates {{c1::compute placement and availability}} across member ESX hosts; it does not automatically provide shared storage.
+In DRS {{c1::Partially Automated}} mode, initial VM placement is automatic but migration recommendations remain for administrator review.
+HA {{c1::admission control}} preserves the configured failover-capacity requirement by rejecting decisions that would violate it.
+EVC creates a common {{c1::CPU instruction baseline}} for supported same-vendor host generations so VMs can live-migrate between them.
+If three hosts each provide 100 usable units and 220 are required after one host fails, the survivor set has only 200 units and is {{c1::20 units short}}.

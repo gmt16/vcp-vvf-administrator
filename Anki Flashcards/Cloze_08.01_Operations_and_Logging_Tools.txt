@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.01_Operations_and_Logging_Tools
+In infrastructure monitoring, a numeric measurement associated with an object and time is a {{c1::metric}}.
+In infrastructure monitoring, a descriptive object attribute such as configured memory or software version is a {{c1::property}}.
+In infrastructure monitoring, a source message describing an event is a {{c1::log record}}.
+Before comparing timestamps from an incident report and a log display, verify their {{c1::time zones}}.
+In the VCF Operations 9.0 task-to-log workflow, the operation identifier used to retrieve associated log statements is {{c1::opID}}.

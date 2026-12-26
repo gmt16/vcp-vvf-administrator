@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:02.07_Encryption_Workloads_and_Infrastructure
+What does VM Encryption protect at the ESX layer?	It protects virtual-machine files such as configuration, virtual disks, snapshots, swap files, and vTPM-related state. The guest OS does not need to change.
+A VM has a vTPM but its data VMDK is still on the default policy. What does the vTPM prove?	It proves that the VM home state needed by the vTPM is protected; it does not prove that the data VMDK is encrypted.
+What protection does Encrypted vMotion provide, and what does it not provide?	It protects vMotion traffic in transit. It does not encrypt VM files at rest; an encrypted VM requires encrypted vMotion, while an unencrypted VM can use it independently.
+When is a Native Key Provider a better fit than a Standard Key Provider?	Use a Native Key Provider when built-in vSphere key management and host-side custody fit the requirements. Use a Standard Key Provider when independent custody or an enterprise KMS is required.
+What are the roles of a DEK, KEK, and KDK in VM Encryption?	The DEK encrypts an object. A KEK protects the DEK. An NKP uses a KDK as the seed for deriving equivalent key-encryption material; a Standard Key Provider obtains key material from the KMS.
+Why must a newly created Native Key Provider be backed up before production use?	The provider is not ready to issue keys until it has been backed up. The protected backup and password are also required to recover the original cryptographic identity.
+What extra condition is created by the Native Key Provider option that restricts use to TPM-protected hosts?	Every participating host must have an enabled physical TPM 2.0. TPM hardware is otherwise recommended but not unconditionally required for VM Encryption.
+What is the normal first-encryption prerequisite for an existing VM?	Power off the VM, apply the encryption storage policy to the required VM Home and disks, and ensure enough datastore capacity for the conversion.
+Why is a VM summary status of Encrypted insufficient for a per-disk requirement?	A vTPM-only VM can show as encrypted while its VMDKs remain unencrypted. Check the actual VM Home and each named disk's storage policy and compliance.
+What performance and storage-efficiency considerations accompany VM Encryption?	Encryption adds CPU work; AES-NI can reduce the cost. Because storage sees ciphertext, array deduplication or compression may be less effective.
+What can happen to running encrypted VMs during a temporary Standard Key Provider KMS outage?	They may continue running because ESX can cache the keys already in use. This does not prove that new encryption, rekey, reboot, or recovery operations will succeed.
+Why is a host reboot a stronger key-availability test than observing a running VM?	A reboot can require the host to retrieve key material again. A running VM may only demonstrate that cached keys are still available.
+What must be restored for an NKP-encrypted VM at a recovery vCenter?	Restore or import the original Native Key Provider backup and key material, preserving the provider identity; a new provider with the same display name is insufficient.
+What does a shallow rekey change?	It changes the key-encryption-key relationship for an already encrypted object without rewriting every encrypted data block. It does not encrypt previously unencrypted disks.
+Why should a KMS appliance not depend on the encrypted vSAN datastore it is needed to unlock?	That creates a circular recovery dependency: the KMS cannot start until storage is unlocked, while storage cannot unlock until the KMS is available. Keep the key service independently available.

@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:02.05_Routine_vCenter_Administration
+A team wants to group Finance VMs without changing CPU or memory allocation. Which vCenter structure fits?	An inventory folder. A resource pool changes CPU/memory allocation; a tag category adds metadata; an alarm monitors a condition.
+What does the child type of a vCenter inventory folder control?	It controls which types of folders and inventory objects the folder can contain.
+Why should an administrator test effective access after moving a VM to another folder?	The move can change the permission path and inherited access. Inspect the principal, role, object, propagation, and then test with a representative operator.
+When should a tag category use Single cardinality?	When an object may have only one tag from that category, such as one Environment value of Production or Test.
+When should a tag category use Multiple cardinality?	When several tags from the same category may coexist, such as Web and API in a ServiceRole category.
+What evidence does a failed vCenter task provide?	The affected entity, operation state, timing, and fault. Related events add context about the surrounding timeline.
+What does acknowledging a vCenter alarm prove?	Only that alarm handling state changed. It does not prove that the underlying condition was repaired.
+A vCenter disk-exhaustion alarm is acknowledged but VAMI remains unhealthy. What is the next diagnostic direction?	Inspect the affected VAMI partition and related health evidence before choosing a supported remediation; do not delete unidentified files.
+What is the purpose of VAMI in routine vCenter administration?	The vCenter Server Appliance Management Interface manages appliance health, services, and file-based backup, normally through port 5480.
+Does every stopped vCenter appliance service indicate a fault?	No. Some services are optional unless their features are configured. Check expected state and service dependencies before changing one.
+What should an administrator identify before broadly restarting vCenter services?	The first failing service and its dependency path, along with the relevant VAMI health, storage, or database evidence.
+Why is a configured daily backup schedule insufficient evidence for a 24-hour RPO?	The RPO depends on the age of the last successful recovery point, not the configured interval. A failed or missing job leaves the RPO unmet.
+Which facts belong in a vCenter backup schedule plan?	The destination, optional credentials, backup encryption, enabled state, recurrence, retention, and any selected optional backup parts.
+A file-based vCenter backup fails with a broken pipe. What should be checked first?	Inspect backup.log and the target-side connection and capacity; the target may have terminated the session.
+What proves that a vCenter maintenance action recovered successfully?	VAMI health and services are healthy, the vSphere Client retrieves inventory, a representative management task works, and dependent integrations pass their checks.

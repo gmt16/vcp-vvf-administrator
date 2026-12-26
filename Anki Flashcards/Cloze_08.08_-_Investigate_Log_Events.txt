@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.08_-_Investigate_Log_Events
+VCF Operations 9.0's documented object Logs-tab mapping covers {{c1::Host, vCenter and Virtual Machine objects}}; arbitrary adapter objects do not automatically receive this mapping.
+For VCF Operations for Logs 9.0 licensing, configure at least one {{c1::vCenter 9.0 licensed for VVF 9.0 or VCF 9.0}} as a log source.
+In the VCF Operations 9.0 task-correlation workflow, use the portion of the opID {{c1::before the colon}} for follow-up searches.
+In a VCF Operations 9.0 vMotion investigation, some task records use a {{c1::migration identifier}} instead of the opID.
+In VCF Operations 9.0, the integrated entry point for broader log analysis is {{c1::Infrastructure Operations → Analyze → Logs}}.

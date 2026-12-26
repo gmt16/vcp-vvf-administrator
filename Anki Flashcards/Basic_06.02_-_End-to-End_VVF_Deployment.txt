@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:06.02_-_End-to-End_VVF_Deployment
+Before choosing a VVF 9.0 deployment workflow, why distinguish a new platform from an existing production estate?	An existing estate needs an assessed adoption or upgrade path and recovery preparation. A greenfield procedure must not overwrite existing production components.
+Why must a VVF deployment capacity plan include more than the workload VMs?	Management appliances consume resources too, and the agreed failure or maintenance scenario requires spare capacity.
+What infrastructure must exist before the VCF Installer VM can help deploy a new VVF environment?	A bootstrap host, usable storage and a reachable management network must already be available.
+Why is a successful DNS test from an administrator workstation insufficient for VVF deployment readiness?	The deployment components may use different network paths or DNS settings. Test resolution and reachability from the relevant deployment networks.
+A VVF 9.0 design requires standard switches that do not fit Installer automation. What supported alternative should be assessed?	Assess manual VCF Operations deployment from its OVA followed by vCenter registration and the required integrations. This documented exception is specific to VVF.
+What must happen before reusing a successful VVF JSON deployment specification at a differently addressed site?	Reconcile names, addresses, storage and network mappings with the new site, then rerun validation.
+Why does an installation-complete result not establish a complete VVF operational handover?	It does not prove that workload access, monitoring, logging, licensing and other promised services meet their acceptance criteria.
+For VVF 9.0 licensing, what additional work remains after software has been staged in an offline depot?	Complete disconnected registration and entitlement exchange through VCF Operations, then assign and verify the licenses.
+Can one unreachable VCF Operations instance license several disconnected VVF sites?	No. Each isolated environment needs a local VCF Operations instance associated with its local vCenter for the disconnected workflow.
+What evidence demonstrates that VCF Operations is collecting the intended VVF inventory?	Expected objects are discovered, collection health is satisfactory and recent data is available. An account object alone is insufficient.
+How can a VVF acceptance test prove end-to-end log ingestion?	Identify a benign source event with a known time and find its corresponding fresh record in the logging destination.
+VCF Operations 9.0.x cannot configure log collection because Cloud Proxy cannot reach the Logs nodes. What should be done?	Restore the required network path, reapply the collection settings and verify incoming records.
+Why does working vCenter access not prove a Supervisor API is reachable through Foundation Load Balancer?	The API uses its own client endpoint and backend paths, which require independent validation.
+For a VVF deployment, why is a datastore visible on one host insufficient storage acceptance evidence?	Storage must be accessible on the intended hosts, and applicable workload policies must be compliant.
+What evidence should establish that a VVF design meets an agreed recovery objective?	Check the actual configuration and reserved capacity, then retain results from controlled recovery and backup/restore tests. An enabled availability feature alone is insufficient.

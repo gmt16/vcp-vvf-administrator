@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:02.08_-_CPU_and_Memory_Resource_Pools
+An unlimited vSphere child pool still inherits a usage ceiling from a finite limit on an {{c1::ancestor pool}}.
+For vSphere pool allocation, CPU reservations are expressed in {{c1::MHz}} and memory reservations in {{c1::MB}} when using the base configuration units.
+Changing a team pool’s CPU shares leaves the pool’s {{c1::memory shares}} unchanged because each resource has its own weight.
+If a vSphere VM needs a larger CPU guarantee than its pool can admit, increasing CPU {{c1::shares}} alone cannot close the reservation shortfall.
+After a probe VM powers off, its CPU reservation stops consuming the pool’s admission budget. Its configured reservation applies again at the next {{c1::power-on}}.

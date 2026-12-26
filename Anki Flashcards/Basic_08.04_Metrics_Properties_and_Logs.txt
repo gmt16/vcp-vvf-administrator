@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.04_Metrics_Properties_and_Logs
+In VCF Operations, which evidence best quantifies how datastore latency changed during an incident?	Latency metric observations for that datastore and the incident interval, interpreted with their units and aggregation.
+In VCF Operations, what distinguishes an object property from a performance metric?	A property describes an object or its configuration; a performance metric measures behavior. Classify the field using its meaning and adapter schema.
+A log message includes a numeric device identifier and a timestamp. Do these make the message a metric?	No. It remains a record of an occurrence; numbers and timestamps alone do not determine the evidence type.
+Why might two latency charts for the same datastore legitimately show different values?	They may use different time windows, units, or aggregations. Compare equivalent observations before assuming a collection fault.
+Why can a broad average be misleading when investigating a brief performance stall?	A short peak can be diluted by lower samples. Examine an appropriate time window and aggregation to assess the stall.
+In Operations 9.0.x, why might a recently changed host custom attribute still show its old value?	Property collection may not have refreshed the source value yet. Check freshness before concluding the configuration change failed.
+Does a current owner property establish who changed ownership and exactly when?	No. Current state alone is not a complete audit trail; relevant historical evidence and audit records are needed.
+Why should an investigator inspect underlying timeout records after seeing 40 matches in a log chart?	The count omits operation details and may include retries from one incident. Individual records retain the available source, time, and message context.
+What does a missing latency sample establish about workload latency?	It establishes no measured value. Missing data is unknown, not proof of zero latency or an idle workload.
+Which two collection causes should be checked when VCF Operations 9.0 vSAN diagnostics lacks required metrics?	Check adapter collection health and whether the relevant metrics are enabled in the effective policy.
+After enabling a previously uncollected metric, how should collection be verified?	Confirm fresh samples in a suitable new time window. Their presence does not establish what happened during the earlier uncollected interval.
+Why is an empty log query insufficient to prove that no failure occurred?	Forwarding, coverage, filters, retention, or time interpretation can hide relevant records. Verify those conditions before drawing a conclusion.
+What must be checked before correlating a metric spike with a log event?	Match object/source identity and align the time window, time zones, and clocks; also preserve the metric's units and aggregation.
+A timeout record coincides with rising latency. Does this alone prove the cause of the slowdown?	No. The timing supports a hypothesis; the affected entity, operation, sequence, and additional evidence must support a causal explanation.
+For a slow datastore with an owner attribute and timeout records, what distinct role does each evidence type play?	Metrics quantify the slowdown, the attribute supplies ownership context, and records show reported operations. Together they support a bounded investigation.

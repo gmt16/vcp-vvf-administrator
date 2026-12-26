@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:03.07_-_vSAN_Storage_Policy_Tiers
+In the lesson's six-host ESA example, Gold is defined as {{c1::FTT 2 with RAID-6 dual parity}}.
+A vSAN policy that needs six independent placement boundaries cannot be satisfied by {{c1::five fault domains}}, even when free capacity is available.
+During provisioning, Datastore Default resolves to the policy currently configured as the datastore's {{c1::default storage policy}}.
+For RAID-5 or RAID-6 erasure coding, the policy target must be {{c1::all-flash}} and must meet the relevant host and format prerequisites.
+A Compliant result means the object satisfies its {{c1::assigned policy rules}}; it does not prove that the service label was correctly defined or that a backup exists.

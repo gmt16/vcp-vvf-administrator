@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.16_-_Service_Discovery_in_VCF_Operations
+Two vCenters contain VMs with the same name. How do you select the correct Service Discovery scope?	Verify which vCenter owns the target inventory object, then edit that vCenter adapter under Administration → Integrations.
+What is the scope of the Service Discovery toggle?	It is configured on the vCenter integration. A VM pair used for acceptance testing does not turn the toggle into a per-VM setting.
+What does credential-less Service Discovery mean?	Guest service data is obtained through VMware Tools without storing a guest login password; the vCenter integration identity and guest prerequisites still apply.
+Which Linux package may be required when open-vm-tools does not include the Service Discovery component?	The separately packaged open-vm-tools-sdmp component, installed and running alongside open-vm-tools.
+Which vCenter authorization area matters for credential-less Service Discovery?	The adapter identity needs the applicable VM Service Configuration privileges to manage, query, read, and modify service-configuration content.
+What does Validate Connection prove during Service Discovery setup?	It proves access to the configured endpoint. It does not prove that a guest service has been collected.
+The Service Discovery adapter is Stopped after settings are saved. What should you do next?	Start collection on that adapter, verify its state, and allow a collection cycle before judging a VM result.
+What three facts form the Service Discovery verification chain?	The intended integration setting, a collecting adapter, and a named service observed under the intended VM.
+What evidence ties a discovered PostgreSQL service to one production VM?	Record the owning vCenter, VM inventory identity, named service observed under that VM, and observation time.
+What does a discovered web-to-database relationship add to a maintenance plan?	It identifies a consumer path worth testing; it does not prove that the business transaction currently succeeds.
+No VMs return Service Discovery data. What is the first useful check?	Check the owning adapter's Service Discovery toggle and collection state before investigating an individual guest.
+Only one Linux VM fails credential-less collection. Which areas should be compared with a working peer?	Compare the discovery plug-in, Tools service, and effective vCenter privileges, then verify authentication and the expected service.
+Which evidence tests a documented namespace-synchronization issue after a VMware Tools update?	Compare exact Tools builds, the VM authentication status before and after the update, and the adapter log for a namespace-not-ready condition.
+A running custom process is absent from discovery while other services appear. What should you check?	Compare its actual process name and listening port with the custom service definition, then verify the match after a new collection cycle.
+How is viewing a discovered service different from activating service monitoring?	Viewing confirms an observed service; activation is a separate ongoing-monitoring action with its own status indicator. Neither alone proves a business transaction.

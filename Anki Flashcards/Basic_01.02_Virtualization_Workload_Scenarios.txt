@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:01.02_Virtualization_Workload_Scenarios
+Two lightly used servers need independent OS restarts. How can a team retire one server and preserve that independence?	Run each workload in a separate VM on a shared host after testing combined demand. Each guest can restart on its own.
+A pilot keeps billing available during a payroll guest reboot. What additional risk remains if both VMs run on one host?	Losing the shared host interrupts both workloads unless other infrastructure can keep them available.
+An older application boots in a VM with its original OS. What must still be confirmed before approving it?	Verify vendor support for the application, guest OS and device combination. A successful boot establishes only that it starts.
+A consolidation pilot meets its deadline only if one job starts before final input is available. What should the administrator decide?	Decline the current placement for that schedule. Measure the overlap and retest a revised design using the required inputs.
+A host averages 18% CPU use, yet two reports finish late when run together. What evidence would help locate the constraint?	Compare CPU, memory, storage I/O and network demand during the overlap. The average and missed deadline cannot identify the bottleneck.
+How can a team give every student the same starting exercise while allowing independent changes?	Deploy separate VMs from a tested template with local sample data. Change a record in one copy and verify the others stay unchanged.
+Two training VMs have different machine names, yet edits appear in both. What should be checked first?	Check whether both applications write to the same database. Separate guests can share an external data source.
+A lab must run an exercise without reaching production. What two connectivity outcomes should the team verify?	Verify access to the required lab services and confirm that access to production is blocked.
+Developers need a service to create and manage Kubernetes clusters on VVF 9.0. What should be evaluated beyond provisioning an ordinary VM?	Evaluate vSphere Supervisor and vSphere Kubernetes Service. Check networking and storage, request a test cluster and run a sample application.
+An ESX host needs planned maintenance. A compatible guest must stay running and can tolerate a brief pause. Which move fits and why?	Use vMotion while the source is healthy. It transfers the running state and resumes the guest on a compatible host without rebooting.
+A vMotion task succeeds before maintenance. What should be verified before taking the original host offline?	Confirm the destination host and continued guest uptime, then run an application transaction and check the observed pause against the allowed interruption.
+A vSphere 9.0 VM uses conventional DirectPath I/O networking and must migrate live each week. Will an idle host with a matching adapter solve the conflict?	No. That device mode precludes vMotion. Review the access mode or negotiate downtime.
+A protected VM loses its host but its disks survive. With a reboot permitted, what must be in place for automatic recovery of the service?	Configure vSphere HA with host monitoring and provide a suitable survivor with capacity, disk access and application connectivity. Verify service readiness after restart.
+Service stopped at 11:00, the VM powered on at 11:02 and the first successful request completed at 11:09. Did recovery meet a six-minute service target?	No. Service recovery took nine minutes and missed by three. VM power-on did not establish readiness.
+A faulty import overwrote valid orders on a healthy VM. Why would a live move fail to correct them, and what should the team do?	The move preserves the incorrect data. Restore a known good copy separately and reconcile subsequent valid orders before returning it to service.

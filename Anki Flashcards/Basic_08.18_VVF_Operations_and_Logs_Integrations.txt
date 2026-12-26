@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.18_VVF_Operations_and_Logs_Integrations
+Which connection supplies VM inventory and current performance measurements to VCF Operations?	The VCF Operations vCenter adapter queries the vCenter API. Verify the expected VM, its parent, and a recent metric sample.
+How are vCenter tasks, events, and alarms different from ESX host log messages in an Operations for Logs investigation?	The vSphere integration provides vCenter task, event, and alarm records, while ESX hosts provide their own log stream. One path does not prove the other.
+What two kinds of inputs belong in the VVF Operations–Logs appliance connection described for the 9.0.1 example?	The Logs cluster VIP or FQDN and a local Logs account with Administration privilege. A vCenter collection credential or task ID belongs to a different step.
+What should you verify before blaming the Operations–Logs integration when vCenter validation times out?	Check the collector-to-vCenter route, name resolution, certificate identity, and TCP port 443 from the component that performs the connection.
+In a direct collection design, what observation proves that an ESX host delivered its log stream?	A recent host-originated record at the Logs destination with the expected host identity, timestamp, and identifying text.
+In a collector or group design, which two network legs must be tested?	The source-to-collector leg and the collector-to-Logs leg. A successful path from an administrator workstation does not prove either source path.
+Which 9.0.x ports should be considered when a Cloud Proxy cannot establish the documented vCenter log-collection integration session?	For that documented topology, check HTTPS 443, the Integration Service on 9543, and the selected syslog or ingestion ports 514, 1514, and 6514. Confirm the actual release and topology before applying the list.
+For the VVF 9.0 baseline, where should you first check when appliance operating-system syslog messages are required but missing?	Check the vCenter Server Appliance Management Interface (VAMI) remote syslog target, protocol, and port, then verify a fresh record at the receiver.
+Why is a VM inventory entry insufficient evidence that the integration is complete?	Inventory visibility does not prove current metric collection or any log stream. Each requested data type needs a fresh record in its intended reader.
+What should you compare first when a host is silent but VM metrics are current?	Compare the silent host's ESX source setting, forwarding target, transport, and network path with a working peer during the same activity window.
+Explore Logs contains an ESX record, but the parent vCenter's object Logs view is empty. What should you try first?	Repeat the same time window and source filter, check object identity and access, and include the managed hosts in the vCenter object hierarchy. Direct search already proves ingestion.
+How can a vCenter task be correlated with related log statements?	Search collected vCenter log text for BEGIN and the task ID, take the opID from that line, and search using the opID prefix before its colon.
+What does a Failed or Not Available Log Collection status prove by itself?	Nothing conclusive about every stream. Read the exact error and check fresh receiver data; a status defect or a failed status query can coexist with ingestion.
+What should be checked when a vSAN scan lacks performance data but ESX log messages continue to arrive?	Check the vSAN adapter's collection and the effective policy for the required metric. ESX logs cannot substitute for a vSAN metric sample.
+What four observations satisfy the handover requirements for a VM metric, a vCenter task, an ESX log, and retrieval from the intended Operations view?	A new metric on the correct VM; a matching vCenter task in Logs; a new record attributed to the specified ESX host; and the same host record visible in the scoped Operations Logs view.

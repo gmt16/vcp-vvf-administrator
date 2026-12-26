@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:03.06_vSAN_Capacity_Efficiency
+What capacity problem does thin provisioning address?	It delays backing allocation until blocks are written instead of reserving the full logical virtual-disk size. It does not remove future growth or headroom requirements.
+How do compression and deduplication reduce vSAN consumption differently?	Compression encodes data in fewer bytes. Deduplication shares repeated blocks within its supported domain.
+Why can identical blocks in different OSA disk groups produce modest deduplication savings?	OSA deduplication matches within each disk group; cluster-wide configuration does not make the matching domain global.
+For compressible OSA data with few duplicates and strict write-latency targets, which option is a reasonable first hypothesis?	Compression-only, followed by representative capacity and latency measurements.
+How is ESA compression controlled in the lesson's 9.0 baseline?	Compression is enabled by default on ESA, and the Space Efficiency rule in a storage policy can disable it for selected objects.
+Why should an OSA deduplication-and-compression change not be treated as an emergency fix on a nearly full cluster?	The change processes disk groups through evacuation and recreation, requiring capacity before uncertain savings can be realized and potentially reducing failure tolerance during the operation.
+Why might already-compressed or application-encrypted data yield little vSAN reduction?	It may expose few remaining compressible or repeated patterns to vSAN. Measure representative data instead of assuming a headline ratio.
+What is the release boundary for the ESA global-deduplication claim in VCF 9.0 P01?	The official announcement describes a limited TQR release with stated topology, networking, and encryption boundaries; it is not proof of unrestricted VVF 9.0 eligibility.
+Why might supported ESA global deduplication show little savings immediately after a new write?	It is post-processing on persisted, cooler data, so savings are not guaranteed to appear immediately in the first capacity report.
+A thin VM deleted temporary files but physical usage stayed high. What should be checked first?	Check the supported TRIM/UNMAP path and whether retained snapshots still reference the blocks; then allow time for reclamation and reporting.
+In the simplified example with 12 TiB of written data, a measured 2:1 reduction, and ESA 4+1, what is the protected payload footprint?	7.5 TiB: 12 ÷ 2 = 6 TiB, then 6 × 5/4 = 7.5 TiB. Metadata, snapshots, reserves, and growth are excluded.
+Why must an ESA RAID-5 calculation account for adaptive 2+1 versus 4+1 layouts?	The supported layout can depend on available nodes and topology; the multiplier is not fixed for every cluster, even when RAID-5 is selected.
+Why can free bytes alone fail to make a vSAN erasure-coding policy compliant?	Placement also requires enough eligible fault domains. Spare capacity cannot create a missing host or failure domain.
+What does Operations Reserve protect?	Transient vSAN work such as rebalancing, maintenance, and policy changes. It is operational headroom, not compression or parity.
+What evidence should be compared after a space-efficiency change?	Like-for-like physical consumption, policy compliance, resynchronization completion, reserve thresholds, application latency, and growth headroom.

@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:04.02_VLAN_Failover_VMkernel
+VMs communicate on one ESX host but lose connectivity when separated across hosts. Which part of the path should be checked next?	Check the actual uplinks and physical VLAN path between hosts. Same-host forwarding does not prove that path works.
+When should an ESX guest use Virtual Guest Tagging instead of ordinary Virtual Switch Tagging?	When the guest itself must supply VLAN tags and use a permitted VLAN trunk. A missing physical VLAN is not a reason to change the tagging model.
+How is guest VLAN trunking expressed on a standard switch versus a distributed port group?	A standard-switch port group uses VLAN 4095; a distributed port group uses VLAN trunking with an allowed range.
+Why can a switch-wide teaming policy be insufficient to explain one VM network's failover behavior?	The effective port-group or port policy may override it. Inspect the policy applied to the affected attachment.
+A port group has Uplink1 active and Uplink2 unused. Why does a healthy Uplink2 not preserve connectivity after Uplink1 fails?	Unused excludes Uplink2 from that policy, including failover. Use standby for the intended active/standby design after verifying the path.
+Why can ESX link-status-only detection miss a network outage beyond the directly attached switch?	The local physical link may remain up even though the upstream path has failed.
+What is the difference between forcing traffic onto a backup uplink and testing automatic failover?	Forced selection tests that path's reachability. Automatic failover also tests detection and recovery after an active-path failure.
+Why might a slower standby uplink satisfy availability but fail a workload requirement?	It may preserve connectivity while providing insufficient throughput after failover.
+Why should a vDS uplink-to-vmnic mapping be verified separately on every ESX host?	A shared logical uplink name does not guarantee the same physical adapter or cabling on each host.
+Does naming a port group vMotion enable host migration traffic?	No. The intended VMkernel adapter needs the appropriate service, IP configuration, TCP/IP stack and reachable peer path.
+A correctly sourced vMotion VMkernel ping succeeds. Why is a test migration still needed?	ICMP reachability does not prove the vMotion service and all migration prerequisites are ready.
+On a planned 9000-byte IPv4 path, no-fragmentation probes with payload 1472 succeed but 8972 fail. What should be investigated?	Check MTU support across the endpoints, virtual switches and physical path. Small-packet success does not validate jumbo packets.
+Both standard-sized and jumbo-sized VMkernel probes fail. Why is changing MTU alone premature?	The source interface, stack, peer address, VLAN or physical path may be wrong. Verify basic connectivity before isolating packet-size support.
+Why repeat a successful VMkernel probe in the reverse direction and over an alternate uplink?	One probe validates only its tested direction and selected path. It does not establish that all intended paths work.
+What should be prepared before disabling an uplink for an ESX practice failover test?	Isolate lab traffic from management and production, preserve the original mappings and policies, and confirm independent console access for recovery.

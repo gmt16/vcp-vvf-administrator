@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:07.01_Identity_and_Permissions_across_VVF
+What is the difference between an identity source, authentication, and authorization in vCenter?	The identity source makes users and groups discoverable; authentication verifies the sign-in; authorization decides whether the authenticated principal has the requested privilege at the requested scope.
+What is the difference between a vSphere privilege, role, and permission?	A privilege is one allowed operation. A role bundles privileges. A permission assigns a role to a user or group on an inventory object, optionally with propagation.
+In vCenter 9.0, what should replace an IWA identity source?	Use a supported federated identity provider or Active Directory over LDAP with TLS (LDAPS). IWA is removed from vCenter 9.0.
+Why should an LDAPS endpoint use an FQDN that matches the directory certificate?	vCenter must validate the server identity and trusted certificate chain. A hostname that does not match the certificate identity can break the secure LDAP connection.
+What should be preserved when migrating an identity source so existing vCenter permission mappings can be retained?	Preserve the required identity-source domain name and alias, and configure and test the replacement before removing the legacy source.
+What does permission propagation control in a vCenter inventory assignment?	It controls whether an assignment on an inventory object applies to eligible child objects. A non-propagated assignment is not a general grant to all descendants.
+At the same inventory object, which assignment takes precedence when a user-specific permission conflicts with a group permission?	The user-specific assignment takes precedence. If there is no direct user assignment, applicable group privileges can form a union.
+Why can a propagated folder role fail to produce the expected access on one child VM?	A lower-level explicit assignment on the child can change the inherited result. Compare the target's direct and inherited assignments with a working peer.
+Why does permission to power on an existing VM not automatically authorize an OVF deployment?	An OVF workflow may also require privileges on resources such as a datastore and network. Those resource permissions must be checked at their own scopes.
+How do you validate a least-privilege vCenter role?	Test as the actual non-administrator principal in a fresh session: verify required actions on in-scope objects, denied actions on forbidden objects or operations, and revocation after removing the assignment or membership.
+What three elements should be inspected when a VCF Operations user can authenticate but cannot see the intended resources?	Inspect the imported user or group, the Operations role, and the assigned object scope. vCenter inventory permissions alone do not establish Operations visibility.
+What is the distinction between an Operations for Logs feature access role and its data set?	The feature access role controls product capabilities; the associated data set filters which log records are visible to users assigned that role.
+What does Supervisor namespace Can View provide, and what does it not provide by itself?	Can View provides read-only access to the Supervisor context. It does not by itself grant access inside VKS workload clusters.
+Why can Supervisor namespace Can Edit be excessive for a developer?	In the documented vCenter SSO model, Can Edit permits VKS cluster lifecycle operations and can provide cluster-admin access inside the namespace's VKS clusters. It exceeds a developer-only workload requirement.
+What evidence is stronger than a configuration screenshot when reviewing identity and permissions?	Record the principal, role and privileges, target object, propagation, timestamp, and observed positive, negative, and revocation results from tests performed as that principal.

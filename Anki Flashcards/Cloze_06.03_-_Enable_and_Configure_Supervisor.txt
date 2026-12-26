@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:06.03_-_Enable_and_Configure_Supervisor
+For the static management-address workflow in vSphere Supervisor 9.x, reserve {{c1::five consecutive unused IP addresses}}.
+In the VVF 9.0 multi-host Supervisor lab, Distributed Resource Scheduler is enabled and set to {{c1::Fully Automated}}.
+In the 9.0 Supervisor baseline, VDS with HAProxy is {{c1::supported but deprecated}}, rather than already removed.
+The supported login workflow identified for vSphere 9.0 in the Supervisor health guidance uses the {{c1::VCF CLI}}.
+In the 9.0 Supervisor activation wizard, selecting Cluster Deployment automatically creates a {{c1::vSphere Zone}} for the selected cluster.

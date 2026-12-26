@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:02.06_Content_Libraries
+For a central authoring model, the {{c1::local published library}} is authoritative and the {{c1::subscribed library}} consumes its catalog.
+In an on-demand subscription, {{c1::metadata}} can synchronize while item {{c1::file content}} remains uncached until requested.
+To stage one on-demand item, request per-item synchronization with {{c1::file content}}, wait for the asynchronous task, and verify the item is {{c1::cached locally}}.
+Native {{c1::VMTX}} distribution requires a supported cross-vCenter relationship, a publisher-side managed subscription with placement, and an explicit {{c1::Publish}} operation.
+A complete acceptance test proves {{c1::catalog access}}, {{c1::usable content}}, and {{c1::authorized target resources}} with the actual consumer identity.

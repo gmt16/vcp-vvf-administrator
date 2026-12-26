@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:05.02_Supervisor_Topologies
+In the vSphere Supervisor 9.0 zone model, what does a vSphere Zone map to?	A vSphere cluster, used as a compute placement and availability boundary.
+Why do three named Supervisor zones not prove three independent failure domains?	They may still share power, networking, storage, or a building. Check the physical dependencies behind the zone names.
+What is the main risk of placing Supervisor management and workloads together in one zone?	A cluster-level outage can affect both the infrastructure control plane and the applications.
+What limitation remains when workloads are isolated from a single Supervisor management zone?	Management still depends on one zone, even if workloads are distributed elsewhere.
+Which Supervisor placement model combines tolerance of one management-cluster outage with separate workload clusters?	Three management zones with isolated workload zones, with the required infrastructure and dependencies validated.
+In Supervisor 9.0, does adding workload zones convert single-zone management into three-zone management?	No. That management-topology change requires a supported redeployment and migration plan.
+Why can additional Supervisor VMs on a single ESX host not protect against that host failing?	All replicas still depend on the same physical compute capacity and therefore share the host failure boundary.
+What license caveat accompanies the documented 9.0 single-host Edge example installed using a VVF model?	That example explicitly requires a VCF Edge license; the deployment model alone does not establish ordinary VVF entitlement.
+A healthy workload behind Foundation Load Balancer has an assigned VIP but external clients time out. Which paths should be checked?	Client-to-VIP reachability and the load-balancer-to-backend path, including routing and firewall rules.
+For the documented 9.0 VPC-backed Supervisor deployment, which NSX routing infrastructure must be prepared?	A compatible NSX Edge cluster and an active-standby tier-0 gateway.
+Why can overlapping VPC external and management ranges block Supervisor control-plane HA enablement in the documented 9.0.1 case?	The overlap causes incorrect routing, preventing the additional control-plane nodes from joining.
+Why must every ESX host in a target cluster access the datastores selected by a VKS storage policy?	Consistent host access is required for policy-based placement and volume provisioning; a host without access can leave PVC provisioning with no candidate datastores.
+What should an administrator check when a local VMFS datastore accidentally matches the Supervisor policy during FLB deployment?	Correct the datastore tags or policy rules so unsuitable local storage is not an eligible placement candidate and the intended shared storage is selected.
+Which three storage consumers should be distinguished when planning Supervisor and VKS?	Supervisor system VMs, VKS node VM disks, and application persistent volumes.
+Does a healthy three-zone Supervisor prove a database can recover from loss of a zone-local data copy?	No. Application availability needs its own data replication or supported storage protection and recovery design.

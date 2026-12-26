@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:01.03_Virtualization_Benefits_and_Tradeoffs
+How can six applications keep separate operating systems while sharing two physical servers?	Run each application in its own VM. The hypervisor schedules their work and manages memory on the two hosts.
+A store retires half its servers. How can it verify that consolidation reduced electricity use?	Compare energy consumed before and after the change over equivalent periods with similar sales volumes. New hosts may draw more power individually.
+Why can one hardware failure interrupt several isolated VMs?	Their separate guest environments depend on the same physical host. Losing that host interrupts the VMs running on it.
+Three hosts each supply 100 usable units. Peak demand is 240, of which 60 can wait during a host outage. Does the immediate demand fit after one loss if work can be placed freely?	Yes. The two survivors supply 200 units against 180 needed immediately, leaving 20 free. Verify the deferred work can still meet its deadline.
+Why might a VM needing 35 units fail to fit when two eligible hosts each have 20 free and other VMs cannot move?	The VM must fit on a single host. Neither can supply 35 units even though their combined free capacity is 40.
+A system can supply 200 processing units while applications request 240. What does the 120% ratio mean?	Demand exceeds supply by 40 units. The system can deliver at most 200 units in that interval.
+Checkout slows only when reports run. Storage delays rise while CPU has spare capacity. What test would help isolate the cause?	Repeat the same checkout load with reporting rescheduled. Compare storage delays and checkout times across both runs.
+A VM deploys in six minutes. How should a team test a promise to deliver a usable lab within 45 minutes?	Measure from the request to the first successful automated lab exercise, including approval and customization. Compare the elapsed time with 45 minutes.
+Why give temporary VMs an owner and a retirement date?	Idle powered-on VMs still consume resources. An owner can review the need and retire them when the work ends.
+Before servicing a healthy host, what should an administrator check to move a running VM with vMotion?	Check compatibility, destination capacity, access to VM files and the migration network. Verify that the VM moves and transactions continue before shutting down the host.
+In vSphere 9.0, why might conventional DirectPath I/O prevent a planned live move even with ample destination capacity?	This device mode gives the guest direct hardware access and is incompatible with vMotion. Check for a supported alternative that meets the device requirement.
+A protected VM restarts three minutes after host failure. Orders succeed after eight minutes. Has the store met a six-minute service recovery target?	No. The first successful order is two minutes late. A vSphere HA restart still leaves guest and application startup time.
+Why is a traditional VM snapshot inadequate if the original virtual disk is lost?	The snapshot depends on that disk. Use a separate backup that survives the loss and verify the restored data.
+A three-year proposal costs 90 units plus 40 for transition and retirement. Keeping the existing service costs 120 in total. What saving can the team claim?	There is no saving. The proposal costs 130, a premium of 10 that needs a separate business justification.
+A design costs 118 units but misses mandatory peak capacity. Another costs 130, passes the capacity test and meets the delivery goal. Which should advance under a budget of 135?	Advance the 130-unit design to service testing. The lower price cannot compensate for the mandatory capacity shortfall.

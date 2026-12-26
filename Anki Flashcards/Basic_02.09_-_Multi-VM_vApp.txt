@@ -1,0 +1,18 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:02.09_-_Multi-VM_vApp
+A team only needs one inventory location for two VMs. Which object is sufficient?	A VM folder provides a shared inventory location.
+Two departments need different CPU priorities during contention. Which vSphere object and setting provide this?	Use sibling resource pools with resource shares.
+Two existing VMs need a repeatable, ordered start from one vCenter action. Which object should own them?	Create a vSphere vApp and assign both VMs to it.
+After moving two VMs into a vApp, how can you verify that both are governed by its power policy?	Expand the vApp and open its start/stop settings; both VM names should appear as configured members.
+How should a vApp order an application VM and its database so the database starts first and stops last?	Give the database a lower start-order value and the application a higher value. Normal shutdown reverses the order.
+What happens when two vApp members share the same start-order value?	They may start in parallel, and their order within that group is unspecified.
+What does a vApp guest-heartbeat gate prove, and what does it not prove?	It proves that the supported guest signal was received for sequencing; it does not prove that the database or application service is ready.
+When is a vApp member's stop delay used?	It is used with the guestShutdown stop action to wait before the next entity in the stop sequence.
+How do you verify both directions of a vApp power sequence in vCenter?	Correlate time-stamped VM power-on and power-off events for each member during the controlled test window.
+A database VM powers on, but the application VM fails to power on. What should the operator expect?	The vApp startup sequence terminates and the already-started database VM remains powered on. Inspect the failed child power-on task and member states.
+Why can a PostgreSQL database still reject connections after the database VM powers on?	The guest and VM can be running while PostgreSQL is still initializing or while the endpoint is not accepting connections.
+What does a successful pg_isready result establish in this lesson?	It establishes that the PostgreSQL server reported connection availability from the application tier at that sampled time.
+How do you verify that the application can use the database, rather than only that the database accepts connections?	Request a known database-backed record through the application using its configured endpoint, identity, and permissions.
+What should you do before destroying a vApp when its VMs must be retained?	Move the VMs to their intended parent and verify that the vApp is empty; destroying a populated vApp can destroy its VM children.

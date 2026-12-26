@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:07.01_Identity_and_Permissions_across_VVF
+A vCenter permission combines a {{c1::principal}}, {{c1::role}}, inventory object, and optional {{c1::propagation}} setting.
+In vCenter 9.0, {{c1::IWA}} is removed; use supported federation or {{c1::LDAPS}} for the replacement identity path.
+At the same object, a direct {{c1::user assignment}} takes precedence over group assignments; without one, applicable group privileges can form a {{c1::union}}.
+Operations for Logs separates a {{c1::feature access role}} from its associated {{c1::data set}}: one controls capabilities and the other filters visible records.
+Supervisor {{c1::Can View}} is read-only in the Supervisor context, while {{c1::Can Edit}} can include VKS lifecycle control and cluster-admin implications in the documented SSO model.

@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:09.01_Supervisor_Service_Deployment
+In vSphere 9.0, installing a Supervisor Service requires the {{c1::SupervisorServices.Install}} privilege on the target Supervisor.
+The vSphere 9.0 installation request identifies the target {{c1::Supervisor}} and the selected service version.
+When current_version is absent from a vSphere 9.0 Supervisor Service status response, there may be {{c1::no installed version yet}} or an installation error.
+For an air-gapped VCF 9.0 Harbor deployment, pre-stage images in a {{c1::bootstrap registry}} before installing the production Supervisor Service.
+In a Harbor 2.12 project, {{c1::Limited Guest}} can pull images, while {{c2::Developer}} can push them.

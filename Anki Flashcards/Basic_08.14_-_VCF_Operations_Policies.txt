@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.14_-_VCF_Operations_Policies
+What is the difference between State and Instanced State for a VCF Operations metric?	State controls collection of the aggregate metric. Instanced State controls collection of separate series for the metric's available instances.
+Which VCF Operations object type contains Host System → Datastore → Total Throughput?	Host System. The datastore metric is collected on the host object, not by assigning the policy to datastore objects.
+A requirement asks for one throughput series per datastore on a host. Which two controls must resolve to Activated?	State and Instanced State for Host System → Datastore → Total Throughput.
+How many effective policies does a VCF Operations object evaluate at one time?	One. The effective policy is resolved from direct assignment, group priority, and the default fallback.
+What policy takes precedence when an object has a direct policy assignment and also belongs to policy-bearing groups?	The policy directly assigned to the object takes precedence over group-inherited policies.
+An object is in two policy-bearing groups and has no direct assignment. Which group policy wins?	The applicable numbered group policy with the highest priority; Priority 1 wins.
+What does the default policy marked D mean in VCF Operations policy resolution?	It is the fallback policy and the lowest priority when no higher-precedence direct or numbered group policy applies.
+Are settings from two applicable group policies merged into one effective policy?	No. One winning policy supplies the effective settings; lower-ranked group settings are not merged.
+What happens to an inherited child-policy setting when the parent changes?	The child follows the parent's new value as long as that setting remains inherited.
+What happens to a child-policy setting that was changed locally?	It remains a local override and does not follow later changes to the parent until inheritance is restored.
+How should you scope a temporary per-datastore throughput pilot to two hosts while preserving the shared baseline?	Create a child policy, change only the Host System datastore throughput settings, and assign it to a custom group containing only the two pilot hosts.
+Why should a pilot avoid editing the shared baseline policy?	Editing the baseline can affect every object that uses it, expanding the change beyond the intended pilot scope.
+After assigning a child policy to a group, what should you inspect on each target host before checking charts?	Inspect the host's effective policy and confirm State and Instanced State resolve to Activated for the requested metric.
+What observation proves that per-datastore collection occurred after a policy change?	A fresh post-change throughput sample labeled with a datastore instance on each intended host.
+A target host shows the expected policy and both controls are active, but no new samples appear. What should you check next?	Check reporting, the time window, collection timing, and the metric path; policy precedence is already resolved correctly.

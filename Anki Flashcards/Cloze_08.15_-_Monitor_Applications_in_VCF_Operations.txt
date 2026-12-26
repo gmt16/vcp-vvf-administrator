@@ -1,0 +1,10 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.15_-_Monitor_Applications_in_VCF_Operations
+In the Critical Business Applications dashboard, drill from a business application into its {{c1::tiers}} to locate the affected member workloads.
+For product-managed Telegraf on a Linux VM, inspect guest metrics under the VM's {{c1::Linux OS}} child object in Operations inventory.
+During VCF Operations 9.0.x managed-agent bootstrap, Broadcom lists TCP ports {{c1::443, 4505 and 4506}} on the guest-to-proxy path.
+In VCF Operations 9.0, start a console-managed Telegraf installation under Operations → Applications → {{c1::Manage Telegraf Agents}}.
+The Telegraf Apache input reads the machine-readable output of Apache's {{c1::mod_status}} module.
+An application incident report that combines data from several tools should identify each observation's source and use {{c1::a common time window and time zone}} for comparison.

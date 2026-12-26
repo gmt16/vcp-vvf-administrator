@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:04.02_VLAN_Failover_VMkernel
+In ESX vmkping, {{c1::-I}} selects the source VMkernel interface.
+For an ESX VMkernel adapter on the dedicated vMotion TCP/IP stack, vmkping uses {{c1::-S vmotion}} to select that stack.
+In an IPv4 vmkping test, {{c1::-d}} requests that the packet not be fragmented.
+In vmkping, {{c1::-s}} sets the ICMP payload size, while {{c1::-c}} sets the request count.
+With External Switch Tagging, the host connects to a physical {{c1::access port}}, and its standard-switch port group uses VLAN ID {{c1::0}}.

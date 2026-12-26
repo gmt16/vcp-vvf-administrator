@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.17_-_Security_Configuration_and_Compliance
+What four questions should an administrator answer before interpreting a VCF Operations compliance score?	Which benchmark or rules, which policy, which objects, and which release and evidence time.
+What makes up an assessment scope in VCF Operations?	The combination of benchmark rules, the effective policy, and the inventory objects that the assessment can evaluate.
+Why is comparing assessed object identities more reliable than comparing an expected count with an assessed count?	Equal counts can contain different objects. Identity comparison shows whether every requested object actually received a result.
+In VCF Operations 9.x, a child-policy benchmark shows no objects under the default VMware Cloud Foundation tab. What should you check first?	Open the vCenter tab on Security > Compliance when the policy is scoped to vCenter objects.
+What does a failed compliance rule establish about an object?	It establishes that the observed state differed from the rule's expected condition for that object at the assessment time. It does not by itself prove the current state.
+What does “No objects assessed” mean in a compliance view?	No result was produced for the displayed context. Check the tab, policy membership, object type, enabled rule, collection, and access; do not treat it as a pass.
+Which fields make a compliance finding reproducible for its owner?	The benchmark and revision, effective policy, affected object identity, rule, expected condition, observed value, and assessment timestamp.
+Why does an approved change ticket not verify remediation?	It records workflow history but does not prove that the component now has the desired setting or that a fresh assessment passed.
+What evidence is required before closing a finding after a configuration change?	Verify the current setting, obtain collection and assessment data after the change, confirm the same object and rule remain in scope, and match a passing result to them.
+What should an administrator do if a compliance result disappears because the failing object left the policy scope?	Keep the finding open, restore the intended scope or collection path, and obtain an explicit result for the original object.
+What belongs in a documented compliance exception?	The affected object or scope, benchmark and rule, reason, approver or owner, any compensating control, and a review date.
+How should a known VCF Operations collection defect be handled when a corrected component still shows a compliance alert?	Investigate and document the collection limitation, verify the component directly, and avoid treating the stale alert alone as proof of a current misconfiguration.
+Why should benchmark-pack availability not be treated as proof of compliance?	The pack may not match the product schema or requested revision, may not be activated for the policy, and may not assess the requested objects.
+How does the VVF 9.0 compliance workflow differ from the later VCF Operations 9.1.1 Security Posture Management workflow?	This lesson uses Security > Compliance for the VVF 9.0 baseline. The later workflow uses Protect > Security Posture Management with custom groups and benchmark assignment.
+What should a strong security-compliance handoff state?	The benchmark and revision, effective policy, intended and assessed inventory, rule, expected and observed values, collection and assessment times, change owner, and any exception or limitation.

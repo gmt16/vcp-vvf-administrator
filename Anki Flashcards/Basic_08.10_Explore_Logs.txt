@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.10_Explore_Logs
+An Operations for Logs 9.0.2 appliance blocks Explore Logs and reports an expired evaluation. What should you check before rewriting the search?	Check the appliance’s licensing status. A blocked feature can prevent a search from running even when the criteria are valid.
+A 9.0.x index partition test in Explore Logs misses a marker embedded in longer text. What pattern addresses this specific text matches case?	Place a wildcard on both sides, as in *auditflag*. Test a matching message and an unrelated one without assuming the same rule for ordinary keyword searches.
+A ticket spans 23:50 on 5 May to 00:10 on 6 May at UTC−03:00. What Custom interval should an analyst enter in UTC?	Use 02:50–03:10 UTC on 6 May. Adding three hours moves the first endpoint into the next day.
+How can a forwarder mislead a VVF 9.0 log investigation?	The source may identify the forwarder. Inspect the message and available identity fields before filtering for the originating server.
+Why does searching for err miss the complete token error in VCF Operations 9.0?	The box matches complete tokens. Search for error or use err* when a broader prefix is intentional.
+How do you select timeout messages from web-a or web-b in the integrated VCF Operations 9.0 console?	Enter the two exact hostname values in one row and add a text contains timeout row. Use All between rows.
+What happens if a server row and a failure-text row are combined with Any instead of All?	Messages from the selected servers qualify even without the failure marker. Failures from other servers can qualify as well.
+What would two hostname is rows for different servers joined by All require of a single-valued hostname?	It would have to equal two different values simultaneously, so no record qualifies. Put the alternatives in a single row.
+Raw checkout messages appear but filtering by request_id removes them. How can you isolate the problem?	Test field presence with exists, inspect raw values and compare the extraction context across message formats.
+How can you reduce unnecessary pattern matching when extracting a field from many log records?	Use relevant keyword constraints and more specific surrounding context. Verify the result on both matching and nonmatching messages.
+Three matching records carry request IDs r101, r101 and r102. What do the two count functions report?	Event count is three. Unique count of request_id is two, assuming the identifiers are populated and reliable.
+Why expand an Event Type before drawing a conclusion about an incident?	Grouping is based on similarity and the displayed group size is approximate. Inspect individual messages for evidence of the actual cause.
+Where can you save and reload an investigation in the integrated VCF Operations 9.0 Analyze page?	Select Save Query and enter a name and description. Rerun it with Choose Saved Query and verify the effective criteria.
+A colleague sees more events after reopening a saved query. Which conditions should you reconcile?	Compare the fixed time window, time zone, source values, filter logic, aggregation and authorized scope. Check representative event IDs.
+How does changing the chart’s time granularity differ from changing the log search interval?	Granularity changes the size of the displayed buckets. The interval determines which timestamps the search can include.

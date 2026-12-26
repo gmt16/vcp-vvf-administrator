@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:09.01_Supervisor_Service_Deployment
+Two VKS workload clusters share a registry and either cluster may be rebuilt. Why place Harbor on their persistent Supervisor?	The registry lifecycle is independent of either consuming workload cluster.
+What does registering a versioned service definition in vCenter make possible?	Administrators can select that Supervisor Service version for installation on a supported target Supervisor.
+A Harbor service is registered but East has no current installed version. What is the next action?	Use Manage Service, select East and the approved version, provide the edited YAML configuration, and submit the installation.
+What is the distinction between a Supervisor Service definition and its matching data-values file?	The definition identifies the deployable release. The data values supply site-specific installation settings such as hostname and storage class.
+Which two activation states must hold before the vSphere 9.0 Supervisor Service install operation?	Both the Supervisor Service and the selected service version must be activated.
+What vSphere privilege is required to install a Supervisor Service on the target?	SupervisorServices.Install on the target Supervisor.
+A Supervisor has no default storage class for Harbor. What should the administrator set before installation?	Set a suitable available storage class in the Harbor data values so persistent data can be provisioned.
+What endpoint prerequisites should be checked for a Harbor Supervisor Service?	Plan the configured FQDN, its DNS record, load-balancer exposure, and client trust for the TLS certificate.
+When does a Harbor deployment require Contour?	When the exposure design uses Contour HTTPProxy; a compatible release can instead use direct NGINX load-balancer exposure.
+What is the difference between a registered service release and a Supervisor Service instance?	Registration makes a version available in vCenter inventory. An instance is that service installed on a particular Supervisor with target-specific status.
+How can an administrator verify that a requested release finished installing on the correct target?	On the target Supervisor compare desired and current versions, then inspect configuration status and messages for a healthy result.
+An installation reports an unreachable package registry, although a laptop can reach it. Which path needs testing?	Test image retrieval from the Supervisor to the registry named by the service definition, including its name resolution, route, and certificate trust.
+What is a bootstrap registry used for in an air-gapped VCF 9.0 deployment?	It temporarily hosts the images needed to install the Supervisor Service after they have been pre-staged; it is not the permanent workload registry.
+In a private Harbor project, which roles fit a publisher and a reader?	Give the publisher Developer and the reader Limited Guest in that project.
+How can two release-team accounts demonstrate end-to-end access to a private Harbor repository?	Push a test image as the publisher, record its digest, then pull that digest from a separate client authenticated as the reader.

@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:05.04_VKS_Provisioning_and_Administration
+What does it mean that VKS is installed as a Supervisor Service?	Its service release is a separate compatibility input and can be upgraded independently of vCenter Server and Supervisor; verify the interoperability matrix before changing it.
+A VKS cluster request reports VirtualMachineClassNotFound although the class exists in vCenter. What should be checked?	Check whether the requested supported VM class is assigned to the vSphere Namespace owning the cluster.
+Why does a successful kubectl apply not prove a VKS cluster is usable?	It shows request acceptance, not completed reconciliation. Verify cluster conditions, workload API access, expected ready nodes and application/storage outcomes.
+Does changing the default namespace in a Supervisor kubeconfig context target a VKS workload cluster?	No. Select an authenticated workload-cluster context to change the target API endpoint.
+A VKS user authenticates but receives an RBAC denial for listing Pods. What should be investigated?	Confirm context, identity and namespace, then inspect effective RoleBindings and the required Pod-list permission.
+What distinguishes a VM class from a ClusterClass in VKS?	A VM class describes node VM sizing. A ClusterClass supplies the reusable cluster template and variable schema.
+How should an operator add worker nodes to an existing VKS pool?	Check available resources, change the desired worker-pool replica count through the supported workflow, and verify convergence.
+Why might an older VKS manifest fail after selecting a newer ClusterClass?	Its variables may not match the new schema. Use version-matched conversion guidance instead of only changing the class name.
+Does a successful VKS service upgrade prove that every workload cluster runs a new Kubernetes release?	No. Verify the service's active version separately from each workload cluster's selected release and node versions.
+Why should VKS operators review spare capacity before a workload upgrade?	The supported rollout may replace nodes, requiring capacity for replacement nodes and rescheduled workloads.
+Three healthy application replicas have a PodDisruptionBudget with minAvailable: 3. Why can a VKS node drain stall?	Evicting one replica would violate the minimum. Coordinate a safe capacity or budget change with the application owner.
+What evidence should be checked when VKS nodes are ready but persistent-storage acceptance fails?	Inspect PVC events, the selected StorageClass, namespace policy availability, backing capacity and applicable connectivity.
+Why can an LCI 9.0.0 form omit a feature supported by the installed VKS 3.3 or 3.4 service?	LCI 9.0.0 supports lifecycle use with those versions but does not expose features introduced in VKS 3.3 or 3.4.
+What is the difference between Supervisor/WCP and VKS workload-cluster support bundles?	Supervisor/WCP evidence concerns infrastructure management and reconciliation. Workload-cluster evidence concerns the guest Kubernetes environment.
+On vSphere 9.0.1+ or Async Supervisor with VKS 3.5.0, what should an unsigned-bundle pre-check warning trigger?	Stop and verify the target release, bundle signature and registry contents before retrying; this is a version-bounded diagnostic, not a universal VVF 9.0 prerequisite.

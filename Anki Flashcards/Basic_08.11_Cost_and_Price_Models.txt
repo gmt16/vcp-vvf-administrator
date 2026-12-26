@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.11_Cost_and_Price_Models
+In VCF Operations, how does infrastructure cost differ from consumer price?	Cost models the provider's expenses; price is the amount assigned to a consumer under a pricing rule.
+A support contract was omitted from the provider model while consumer tariffs remain fixed. Which model should be corrected?	Correct the relevant cost-driver input and recalculate costs. Changing a tariff would not repair the missing expense.
+Why should reference cost estimates be checked against organizational records?	Reference estimates are starting assumptions, not proof of actual spending; unsuitable values can distort modeled costs.
+How do cost-based and rate-based pricing differ?	Cost-based pricing derives a price from calculated cost, optionally with a factor. Rate-based pricing multiplies configured unit rates by the selected quantity.
+Why does lower CPU activity alone not reduce a fixed allocation-based CPU charge?	The billable quantity is the allocated CPU amount, which has not changed; instantaneous activity is not the selected basis.
+Where do you begin configuring consumer pricing in the VCF Operations 9.0 workflow?	Open Infrastructure Operations → Configurations → Policies → Policy Definition, edit the policy, and enable the Pricing Engine.
+For a vCenter-managed VM with no Automation hierarchy, which policy takes precedence when both vCenter and cluster pricing policies apply?	The cluster-level pricing policy takes precedence for resources in that cluster.
+What four values should be recorded before saving a VCF Operations pricing policy?	Price basis, quantity basis, unit and period, and power-state condition.
+After editing a 9.0.x host license Monthly Cost, what validates the resulting cost?	Confirm the saved value and host scope, run or wait for Cost Calculation, then inspect Cost|Monthly Host OS License Total Cost and compare with an unaffected host.
+Why is saving a cost input insufficient evidence of a correct VCF Operations result?	The calculation must complete, and the resulting metric must match the intended value and inventory scope.
+What targeted workaround applies to the documented 9.0.x single-system-discovered-OS license-cost issue?	For the affected server, set Monthly Cost to zero, run Cost Calculation, and verify Cost|Monthly Host OS License Total Cost. Use it only when the documented conditions match.
+A daily tariff charges 0.50 per vCPU, 0.10 per billable GB of memory, 0.02 per billable GB of storage, plus 1.00 per VM. What is the daily price for 4 vCPUs, 8 GB memory, and 100 GB storage?	5.80: 2.00 CPU + 0.80 memory + 2.00 storage + 1.00 service, assuming one complete billable day and no other charges.
+Why is multiplying daily VM price by 30 not necessarily the actual month-to-date charge?	It is a 30-day forecast under an explicit assumption. Month-to-date is the accumulated value for the elapsed billable interval.
+What must be aligned before comparing a VM's modeled provider cost with its consumer price?	Use the same inventory scope, comparable currency and time interval, the effective pricing basis, and completed calculations.
+Why should an administrator inspect pricing hierarchy before changing a rate?	A cluster policy can take precedence over a vCenter policy, and an applicable Automation hierarchy can override local VCF Operations pricing; changing the rate first may edit the wrong rule.

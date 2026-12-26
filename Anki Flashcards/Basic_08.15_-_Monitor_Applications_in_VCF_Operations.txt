@@ -1,0 +1,18 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.15_-_Monitor_Applications_in_VCF_Operations
+A VVF 9.0 site has only the base entitlement. How can an operator investigate slow checkout with the metrics already available?	Align the owner's timed checkout results with performance and dependency data for the production VMs, hosts and datastores.
+In VVF 9.0, why check the feature matrix and license edition before enabling the Apache Telegraf input in Operations?	The matrix does not show the service-specific capability in base VVF, and Broadcom documents Enterprise for full Application Monitoring; a visible agent or menu does not establish the required entitlement.
+What should an operator verify after saving a production application's VM group in VCF Operations?	Match its members to the owner-confirmed production VM identities and check that each has recent infrastructure samples.
+A deployment replaces a database VM in an explicitly populated Operations group. What must the operator update?	Replace the old VM object in the group's membership and verify data on the replacement.
+In VCF Operations, which data distinguishes a full guest mount from a shortage of datastore capacity?	Read free space for that mount on the guest OS object and compare it with free space on the backing datastore.
+Which guest-side prerequisites matter for console deployment of a managed Telegraf agent on a supported VM?	The VM must be powered on with working VMware Tools, and the installation needs authorized guest credentials and guest-operation access.
+A managed-agent bootstrap flags unreachable collector-proxy ports. From where should connectivity be tested?	Test the reported ports from the affected guest to the configured proxy. Another VM may use a different network path.
+Linux OS metrics are current but Apache worker counts are missing in an entitled lab. What should be checked first?	Check that the Apache input is enabled for the correct instance and that the agent can read the configured status endpoint.
+What proves that an Apache service monitor is collecting from the intended instance?	Find advancing service-specific samples on that instance, verify its VM relationship and compare the readings with the local endpoint over the same window.
+Why can Apache have zero idle workers even when the web VM has spare CPU?	Workers can remain occupied while waiting for a downstream service such as the database.
+Two VMs on the same datastore show rising write latency during checkout timeouts. What comparison helps isolate the storage path?	Compare latency on a VM using a different datastore during the same interval. Check database write waits for corroborating evidence.
+What verifies recovery after customers reported that checkout timed out?	Repeat a representative checkout and record its result, duration and timestamp. Infrastructure recovery alone does not test the user path.
+A service metric last read zero before a ten-minute gap. What can an operator report about the gap?	The series has no observations during that interval. Record the missing coverage and seek another source for that period.
+What extra evidence helps distinguish a burst of web demand from slow downstream responses?	Compare request volume with a healthy period under similar conditions and check downstream response or wait data for the same time window.

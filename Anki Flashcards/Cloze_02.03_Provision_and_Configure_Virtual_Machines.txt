@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:02.03_Provision_and_Configure_Virtual_Machines
+For a reusable installed baseline, the preferred source is a {{c1::VM template or clone}} with per-VM guest customization.
+A {{c1::reservation}} is a resource commitment, a {{c1::limit}} is an upper bound, and {{c1::shares}} are relative weights during contention.
+A thin virtual disk can {{c1::grow as blocks are written}} up to its configured virtual capacity, so datastore free space must be monitored.
+The acceptance sequence moves from {{c1::vCenter task}} to {{c1::effective VM settings}}, then {{c1::guest state}}, then an {{c1::application transaction}}.
+A successful application transaction with failed ping can indicate {{c1::protocol-specific ICMP filtering}}, not necessarily a broken VM deployment.

@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.07_-_Actionable_Alerts
+In VCF Operations 9.0, how does an alert definition differ from a notification rule?	The definition describes the issue to detect from conditions or symptoms. The notification rule selects which alerts to deliver through a configured route.
+A VCF Operations 9.0 object has fresh data meeting a custom condition, but no alert appears. Which policy setting should you inspect?	Inspect the object's effective policy and confirm that the custom alert and required symptom are activated.
+Why is group membership alone insufficient to establish the effective policy of a VCF Operations 9.0 object?	Competing group policies are resolved by priority, and a direct policy assignment can override group-inherited selection. Inspect the policy on the object itself.
+In VCF Operations 9.0, a real alert exists but no email arrives. Where should troubleshooting focus next?	Check the notification rule's matching filters, recipient and outbound instance, then mail-side delivery handling.
+What does a successful SMTP transport test fail to prove about a VCF Operations 9.0 alert workflow?	It does not prove that a real condition generated an alert or that the notification rule matches and routes that alert correctly.
+Why can a low-uptime reboot alert in VCF Operations miss a real guest restart?	The uptime may exceed the threshold before the next collected sample. A transient condition that was not observed cannot be recovered by increasing severity.
+What can low guest OS uptime establish, and what does it not establish, in a VCF Operations reboot investigation?	It suggests a recent guest restart. It does not by itself prove a crash or a current outage; correlate it with change records and guest evidence.
+In VCF Operations 9.0.x, what should an operator do when group-population alerts flap and ignore policy disabling?	Record the installed build and alert evidence, then use the supported upgrade or Broadcom Support path. Do not treat the flapping alert as proof that the policy edit failed or improvise a disruptive cluster restart.
+Why is no alert on a comparison VM an inconclusive negative test when its VCF Operations collection is stale?	The absence of an alert may reflect missing observations rather than correct filtering or healthy behavior. Verify fresh data before accepting the negative result.
+Two VCF Operations notifications for one alert show different rule names. What should you investigate first?	Compare the two rules for overlapping matches, recipients and payload settings before changing the alert threshold.
+What makes a VCF Operations alert notification useful for investigation?	It identifies the affected object and condition, provides useful timing and status, and gives the recipient a usable investigation path and next step.
+Why is receiving a VCF Operations notification not proof that remediation succeeded?	Delivery only proves that a message arrived. Recommendations guide an operator, and any separate automation needs its own outcome validation.
+Which patch boundary matters when a VCF Operations 9.0.0 webhook has empty symptom content?	The documented symptom-variable issue is fixed in 9.0.2. Verify the installed build and received payload rather than assuming all missing-content cases share that fix.
+In VCF Operations 9.0.2, a parent alert using a raw descendant condition sends N/A for symptoms. What documented configuration workaround applies?	Replace the raw descendant condition with an appropriate formally defined symptom so the engine can map the descendant symptom details.
+What recovery evidence should follow a successful VCF Operations reboot-alert trigger test?	Observe uptime exceeding the threshold and the alert clearing after the configured evaluation. Check a cancellation notification only if that delivery behavior is configured.

@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:02.08_-_CPU_and_Memory_Resource_Pools
+Where should two vSphere team pools be created so their CPU shares compete directly?	Create both beneath the same parent resource pool and assign each team’s VMs to its own pool.
+A team needs 4,096 MB of guaranteed memory across its VMs. Where should the administrator configure the guarantee?	Set a 4,096 MB memory reservation on the team’s resource pool.
+One VM needs an individual memory guarantee within a vSphere pool. Which setting expresses that requirement?	Configure a memory reservation on the VM. A pool reservation protects the group as a whole.
+A team must stay under a CPU ceiling even when other teams are idle. Where should the ceiling be set?	Set a CPU limit on the team’s resource pool so it applies across its workloads.
+What happens to unused CPU cycles when a vSphere workload is consuming less than its reservation?	Other running workloads can use those cycles. The original reservation remains committed.
+Two busy sibling pools have static CPU weights of 2,000 and 1,000. With 6,000 MHz to divide and no binding floors or child caps, what is the approximate split?	About 4,000 MHz and 2,000 MHz. Their weights give them two thirds and one third of the contested budget.
+What evidence in vCenter shows whether a CPU shares edit changed the allocation between two busy test VMs?	Compare CPU usage in MHz for both VMs over matched, settled intervals before and after the edit. Keep competing demand and other settings steady.
+Why can two idle vSphere workloads show little change in CPU use after their pool shares are changed?	The workloads have too little competing demand for the relative CPU weights to affect consumption.
+How can the number of running VMs affect a team pool’s weight when scalable shares are enabled?	Powered-on descendants contribute to the pool’s scaled shares, so a membership or power-state change can alter its effective weight.
+A fixed CPU pool guarantees 2,000 MHz and has committed 1,250 MHz. Can it admit a VM reserving 1,500 MHz if its parent has spare capacity?	No. The fixed pool has only 750 MHz left locally and cannot borrow the difference.
+An expandable CPU pool has 750 MHz left locally. How much must its parent make available for a new VM reservation of 1,500 MHz?	At least 750 MHz, assuming pool limits and other admission checks permit the commitment.
+A parent has committed 2,000 MHz to a child pool. Why would subtracting another 1,250 MHz for a VM already covered by that guarantee understate parent headroom?	It would count the same capacity twice. The VM consumes part of the child’s existing commitment.
+Why can adding parent headroom to a child pool’s reported expandable availability overstate what a VM can reserve?	The child’s reported availability may already include the capacity it can obtain from its parent.
+A VM fails to power on even though its CPU reservation fits the pool budget. What should the administrator inspect next?	Read the failed power-on task and check eligible host capacity, memory including VM overhead, and cluster admission restrictions.
+A lab finished its power-on trials. How can an administrator verify the cluster’s reservation budget has recovered?	Restore VM settings and placement, remove the empty test pools, and compare the cluster’s available reservation with its pre-lab value.

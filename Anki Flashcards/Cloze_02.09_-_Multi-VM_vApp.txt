@@ -1,0 +1,10 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:02.09_-_Multi-VM_vApp
+A vSphere vApp is a specialized {{c1::resource pool}} extended with multi-tier power operations.
+vApp members start from lower to higher {{c1::start-order}} values.
+Members with the same start-order value may start {{c1::in parallel}}.
+A vApp's normal shutdown uses the {{c1::reverse}} of the power-on sequence.
+A guest-heartbeat gate controls sequencing, but it does not prove {{c1::service readiness}}.
+A forced vApp power-off ignores the configured order and may power off members {{c1::in parallel}}.

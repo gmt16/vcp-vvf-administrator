@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.18_VVF_Operations_and_Logs_Integrations
+For VVF Operations metrics, the source is the {{c1::vCenter adapter}} querying the vCenter API, and the proof is a {{c1::recent metric sample}} on the expected VM.
+In the documented 9.0.x Cloud Proxy path, check HTTPS {{c1::443}}, the Integration Service on {{c1::9543}}, and site-selected syslog or ingestion ports {{c1::514, 1514, and 6514}}.
+A vCenter task, event, or alarm arrives through the vSphere integration; an ESX host message arrives through the host's separate {{c1::log stream}}.
+A reliable handover names the {{c1::source}}, {{c1::destination}}, and {{c1::record type}}, then records a recent example, the query, and the {{c1::time zone}}.
+In the later documented 9.1.1 behavior, the integrated {{c1::Log Insight Agent}} can forward directly to Logs, so a missing standard {{c1::VAMI syslog entry}} alone is not proof of failure.

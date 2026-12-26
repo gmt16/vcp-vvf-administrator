@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.01_Operations_and_Logging_Tools
+In VVF 9.0, which tool should you start with to assess whether a cluster can accommodate future workloads?	VCF Operations capacity analysis. Evaluate historical demand, usable capacity and the applicable model or policy.
+In VVF 9.0, a failed VM clone has insufficient detail in the Operations summary. What evidence should you inspect next?	Inspect the vSphere Client task error stack, then correlate the collected log statements for that operation if needed.
+When should a VVF 9.0 investigation combine VCF Operations and Operations for Logs evidence?	When it needs both resource or object context and the event sequence, such as a performance degradation occurring during a maintenance window.
+Does opening an integrated Logs view in VCF Operations 9.0 prove that every source is forwarding logs?	No. Verify collection for the intended sources; an available interface does not establish data coverage.
+Why is it inaccurate to describe VCF Operations 9.0 as a metrics-only product?	Its VM Operations diagnostics also consume vCenter tasks and related events.
+An outage occurred, but a log search returns nothing. What should you verify before interpreting the absence?	Verify source and time scope, forwarding and collection freshness, available retention, query filters and access.
+What two collection dependencies should you check when VCF Operations 9.0 lacks vMotion detail for a vCenter?	Operations must actively monitor that vCenter, and Operations for Logs must collect its events and logs.
+For the documented No License condition in Operations for Logs 9.0, what vCenter log-source prerequisite must be satisfied?	Integrate at least one vCenter 9.0 licensed for VVF 9.0 or VCF 9.0 as a log source. A licensed Operations instance or a vCenter 8.0 source alone is insufficient.
+Why can VCF Operations 9.0 report a CPU capacity warning while current vCenter CPU utilization is low?	The projection can reflect historical demand spikes, capacity policy and HA reservations rather than only the current utilization reading.
+Does a reconnect log message occurring near a VM latency spike prove that the reconnect caused the spike?	No. Temporal correlation suggests a hypothesis that must be tested against the event sequence, affected objects and other evidence.
+After an approved incident remedy, what evidence is stronger than merely seeing a cleared alert?	Verify the original task or service outcome and inspect fresh metrics and relevant logs to confirm recovery.
+Why might the VCF Operations 9.0 vMotion summary and detail briefly disagree?	Their data can arrive through different collection cycles. Persistent differences require checking active monitoring and log/event coverage.
+In an incident investigation, why compare affected and unaffected workloads?	The comparison tests whether a proposed explanation fits the actual scope of impact rather than merely coinciding with it.
+Why is the word dashboard insufficient to choose between VCF Operations and Operations for Logs?	Both support dashboards and alerts. Choose based on the operational question and the underlying data needed to answer it.
+What should you check when the VCF Operations 9.0 VM Operations page is missing tasks from one vCenter?	Inspect that vCenter integration for stopped collection, warnings or errors and resolve the collection problem.

@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:03.03_Prepare_and_Deploy_a_vSAN_Cluster
+A standard vSAN 9.0 cluster requires at least {{c1::three capacity-contributing ESX hosts}}.
+A two-node vSAN topology requires two data hosts and an {{c1::external witness host}}.
+For a vSAN ESA cluster on the VVF 9.0 baseline, the supported lifecycle method is {{c1::vSphere Lifecycle Manager with a single cluster image}}.
+For a single-site, non-stretched vSAN 9.0 cluster, the documented maximum round-trip time between hosts is {{c1::1 ms}}.
+The built-in vSAN {{c1::storage provider}} communicates datastore capabilities to vCenter.

@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.02_VCF_Operations_Cluster_Roles
+VCF Operations 9.0 HA addresses {{c1::one analytics-node failure}} within its documented failure boundary.
+The VCF Operations 9.0 CA topology uses {{c1::two fault domains with equal analytics-node counts and a witness at a third site}}.
+In a multi-node VCF Operations 9.0 analytics cluster, the analytics nodes must have {{c1::the same size}}.
+The VCF Operations 9.0 sizing guidance assigns HA/CA {{c1::half the object limit}} of an equivalent unreplicated configuration because of replication.
+After manual deployment in VVF 9.0.x, VCF Operations must be registered with {{c1::the Business Services Console}}.

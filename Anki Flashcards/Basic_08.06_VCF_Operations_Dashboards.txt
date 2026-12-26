@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.06_VCF_Operations_Dashboards
+What should define a VCF Operations dashboard before widgets are chosen?	Define the audience, operational question, object scope, and time window. Then choose widgets and acceptance checks that can answer that question.
+What is the role of an object selector in an interactive dashboard?	It supplies the selected object context that downstream widgets use to show the relevant metric or detail.
+Why can a receiver widget remain empty even when collection is healthy?	It may be waiting for a selection from its provider. Select the upstream object and inspect the interaction before changing collection settings.
+What does a widget interaction carry from a provider to a receiver?	It carries selected context such as an object or metric, provided the output and input connector types are compatible.
+When should Self Provider be enabled on a supported widget?	Enable it when the widget should use its own deliberately fixed input. Leave it off when the widget should follow incoming context from another panel.
+Why keep a custom copy when adapting built-in VCF Operations content?	Vendor dashboard content may be restored during an upgrade. A custom copy preserves the intended customization separately.
+How can an object selector reach vSphere World for environment-wide content?	Use the selector Integrations control, expand vCenter, and select vSphere World. Do not substitute a single vCenter and call it environment-wide.
+What is the difference between authentication, authorization, and dashboard sharing?	Authentication establishes identity, authorization determines permitted roles and object scope, and sharing makes the dashboard available through a chosen distribution method.
+Which sharing approach fits a dashboard restricted to authenticated read-only analysts?	Share it with the intended group, assign suitable roles and object scope, leave Allow editing disabled, and test with a recipient account.
+Why is a successful author-session test insufficient for a shared dashboard?	The author may have different permissions, object scope, and saved selections. Test the actual recipient session and an excluded object.
+Why is a dashboard filter insufficient evidence of an authorization boundary?	A filter changes the presentation. Verify effective permissions and test whether the recipient can access excluded objects.
+Why should an imported dashboard be retested in the destination environment?	Import proves content transport, not that destination objects, metrics, interactions, time windows, or recipient access support the intended question.
+What must align before comparing two dashboard charts?	Object identity, metric definition, units, aggregation, and time window must be comparable.
+What does a failed revocation test suggest after removing one sharing grant?	Another grant or group membership may still provide access. Inspect effective grants before concluding that revocation failed.
+Why is a blank dashboard chart not evidence of zero utilization?	The chart may lack provider context, compatible data, scope, or collection. Missing evidence must be investigated before assigning a numeric interpretation.

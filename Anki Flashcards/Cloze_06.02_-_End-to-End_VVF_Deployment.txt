@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:06.02_-_End-to-End_VVF_Deployment
+The VCF Installer appliance used for VVF 9.0 does {{c1::not include product binaries}}; they must be staged separately.
+After manually deploying VCF Operations for VVF 9.0.x, register it with the {{c1::VCF Business Services Console}}.
+When using deployment examples from full VCF, verify {{c1::VVF applicability and entitlement}} before adding components to a VVF plan.
+In a VVF readiness plan, log-ingestion volume and retention requirements inform {{c1::logging capacity sizing}}.
+For each failed VVF acceptance gate, record an {{c1::owner and retest criterion}} so that remediation has a clear next step.

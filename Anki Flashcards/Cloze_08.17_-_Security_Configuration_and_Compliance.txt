@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.17_-_Security_Configuration_and_Compliance
+An assessment scope is the combination of {{c1::benchmark rules}}, the {{c2::effective policy}}, and the inventory objects that can be evaluated.
+In a VCF Operations 9.x child-policy context, “No objects assessed” is a {{c1::coverage or collection problem}}, not evidence that the objects passed.
+Remediation is verified only when fresh evidence evaluates the {{c1::same applicable rule}} against the {{c2::same intended object}} after the change.
+For a documented management-appliance applicability limitation, use a {{c1::specific-object exclusion policy}} and then {{c2::rerun the scan}}.
+A compliance pack's presence does not prove {{c1::schema compatibility}}, policy activation, or {{c2::object coverage}}.

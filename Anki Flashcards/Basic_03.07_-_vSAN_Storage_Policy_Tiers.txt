@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:03.07_-_vSAN_Storage_Policy_Tiers
+Why is a Gold, Silver, or Bronze label insufficient to choose a vSAN storage policy?	The labels are local service names, not universal vSAN protection levels. Read the service definition and map it to FTT, layout, placement, and capacity rules.
+In the lesson's six-host ESA catalog, what does Gold require for the production database?	FTT 2 with RAID-6 dual parity and at least six eligible fault domains.
+In the lesson's six-host ESA catalog, what does Silver require for the internal application?	FTT 1 with ESA RAID-5; in the six-host example the settled 4+1 layout uses about 1.25 times the written data before overhead.
+What does the local Bronze definition accept, and what is its main risk?	It accepts FTT 0 with no data redundancy for rebuildable test output. A relevant host, disk, or disk-group failure can make the object unavailable.
+Why is FTT not the same as a backup?	FTT describes failures an object can tolerate within vSAN placement. It does not create an independent recovery copy.
+Why can five domains fail a Gold policy even when the cluster has plenty of free capacity?	The stated FTT 2 RAID-6 layout needs six independent placement domains. Free capacity cannot create the missing failure boundary.
+What prerequisites should be checked when RAID-5 or RAID-6 is unavailable in the policy editor?	Check the all-flash target, vSAN license, on-disk format, contributing-server count, and eligible fault domains before weakening the service promise.
+What does Datastore Default mean during provisioning?	It selects the VM storage policy currently configured as the default for that datastore; it is not a Gold, Silver, or Bronze tier.
+How can an explicit VMDK policy differ from the datastore default?	A VMDK can be assigned a specific policy, such as Silver, while Datastore Default points to another policy. Inspect the disk-level assignment.
+What does the built-in vSAN Default Storage Policy commonly supply?	FTT 1 using RAID-1 mirroring, subject to the actual policy rules and any administrator changes.
+What does vSAN 9.0 Auto-Policy Management change when enabled for an ESA cluster?	It can generate a topology-aware cluster-specific datastore default policy. It does not give Gold, Silver, or Bronze universal meanings.
+Which later feature must not be used as a VVF 9.0 prerequisite?	ESA Auto-RAID associated with vSAN 9.1; the lesson's exam baseline is vSAN 9.0.
+How do you apply a storage tier only to an application's data disk?	Use the VM storage-policy editor, select the individual VMDK, and assign the policy while leaving the boot-disk policy unchanged when appropriate.
+What evidence shows that a requested tier is effective on a VMDK?	The disk's explicit policy assignment, the policy's rule summary, a compatible datastore, and the disk's current Compliance result.
+What should you do when a policy is incompatible with the destination?	Preserve the service promise: correct the destination or cluster design, or obtain an explicit owner decision to revise the promise. Do not silently downgrade the rule.

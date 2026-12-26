@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:04.01_VVF_Network_Components
+A vSphere Distributed Switch at version 9.0.0 requires participating hosts to run {{c1::ESX 9.0.0 or later}}.
+For vSphere switch selection, Link Aggregation Control Protocol (LACP) is supported on compatible distributed switches but {{c1::not on a vSphere Standard Switch}}.
+For guest VLAN trunking, a standard-switch port group can use VLAN ID {{c1::4095}}, while a distributed port group uses the VLAN trunking type and an allowed range.
+When testing an ESX VMkernel adapter on the dedicated vMotion TCP/IP stack, vmkping selects that stack with {{c1::-S vmotion}}.
+Before migrating ESX management networking, prepare {{c1::console access and a rollback mapping}} so that a lost management path can be restored.

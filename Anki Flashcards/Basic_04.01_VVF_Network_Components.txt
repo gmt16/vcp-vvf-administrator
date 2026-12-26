@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:04.01_VVF_Network_Components
+In VVF 9.0, how do a guest vNIC and a VMkernel adapter differ?	A guest vNIC attaches a VM to its network. A VMkernel adapter is an ESX host IP endpoint for management or host services such as vMotion and vSAN.
+Which vSphere switch model fits a requirement for centrally managed port-group policies across many hosts?	A vSphere Distributed Switch, managed through vCenter. Standard-switch configuration is local to each host and must be kept consistent across hosts.
+An ESX port group is named vMotion, but no usable vMotion interface exists. What configuration must be checked?	Check the intended VMkernel adapter's vMotion service, IP configuration and TCP/IP stack. A port-group name does not enable a host service.
+Two VMs communicate on one ESX host but fail across hosts on the same VLAN; guest addressing and firewalls are correct. What path should be checked next?	Check host uplink mappings and the required VLAN on the physical trunk paths. Same-host success does not exercise cross-host physical connectivity.
+In ordinary Virtual Switch Tagging, what must match between a VM port group and the host-facing physical network?	The port group's VLAN must be allowed on each usable physical trunk path. Creating a port group does not configure the physical switches.
+Why might a standard-switch port group be missing from a VM's network selection list after it was created for a VMkernel adapter?	Standard-switch VMkernel port groups are not guest VM networks. Create a VM port group for the guest vNIC.
+Do separate VLANs on shared ESX uplinks guarantee separate bandwidth and physical failure domains?	No. They provide logical separation, while traffic can still compete for shared capacity and fail with the same physical path.
+Why do two logical uplink names on a vDS not prove that a host has redundant network connectivity?	Logical slots must be mapped to working physical adapters with usable network paths. Names alone add no cables or failure tolerance.
+How should an ESX design be validated for survival of either one of two uplink failures?	In a controlled test, remove each path separately and verify that the required traffic survives on the other path, restoring the path between tests.
+An ESX management interface is reachable but its vCenter appliance is not. Which separate network endpoint should be inspected?	Inspect the appliance's guest vNIC, port group, guest IP settings and physical VLAN path. ESX management reachability does not prove appliance connectivity.
+What does success with small VMkernel pings fail to prove when the ESX service path is designed for MTU 9000?	It does not prove jumbo-frame support. Test an appropriate nonfragmenting packet size and inspect MTU support along the whole path.
+Why should a successful VMkernel ping be followed by a test of the intended ESX service?	The ping proves only the tested ICMP path and packet size. It does not prove that the service's required ports and operation work.
+Does a VCF Installer restriction on standard switches mean that standard switches are forbidden in every VVF 9.0 deployment?	No. VVF 9.0 has documented standard-switch scenarios outside the automated installer workflow; validate the selected manual workflow and feature support.
+In VVF 9.0, why does minimal Supervisor activation not by itself establish readiness for reachable VKS workloads?	Workload networking and load balancing can be configured later. Validate the intended workload networks and applicable load-balancer/VIP path.
+Do vSphere port groups on different VLANs automatically route traffic between their IP subnets?	No. Cross-subnet communication requires an appropriate routing path; virtual switching and port-group creation do not supply it automatically.

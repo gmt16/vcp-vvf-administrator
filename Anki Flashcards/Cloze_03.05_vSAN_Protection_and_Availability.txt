@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:03.05_vSAN_Protection_and_Availability
+In recovery planning, the recovery point objective (RPO) limits the acceptable {{c1::amount of lost work expressed as time}}.
+In recovery planning, the recovery time objective (RTO) limits the acceptable {{c1::time to restore service}}.
+Scheduled vSAN Data Protection group snapshots are {{c1::crash-consistent}}, so application recovery must account for a state like abrupt power loss.
+Ignoring metadata, snapshots, and reserves, 8 TiB of logical data using vSAN RAID-6 4+2 requires approximately {{c1::12 TiB}} of payload storage.
+For a temporary absent host in vSAN 9.0, the default object-repair delay is {{c1::60 minutes}}; repair still needs sufficient resources.

@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.09_-_Build_and_Share_Dashboards_in_VCF_Operations_for_Logs
+In VCF Operations 9.0, the dashboard widget that can display saved log searches is {{c1::Log Analysis}}.
+A VCF Operations log chart that counts matching messages measures {{c1::events}}, even when several messages describe one failure.
+In the Log Analysis widget editor, choose the count function and grouping under {{c1::Aggregation Details}}.
+In VCF Operations dashboard management, the {{c1::Shared}} column identifies internal group sharing and the URL column identifies external links.
+To remove a temporary group assignment in Manage Dashboard Sharing, select the group and dashboard, then choose {{c1::Stop Sharing}}.

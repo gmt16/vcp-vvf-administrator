@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:05.02_Supervisor_Topologies
+In the vSphere 9.0 Supervisor model, a vSphere Namespace can be assigned up to {{c1::three}} zones.
+VKS control-plane VMs belong to the {{c1::workload cluster}}, rather than being Supervisor control-plane replicas.
+Foundation Load Balancer runs as VM appliances orchestrated by {{c1::vCenter Server}}.
+For Supervisor networking in 9.0, VDS with HAProxy is supported but {{c1::deprecated}}.
+For a VKS storage policy, every ESX host in the target cluster must have access to the policy-selected {{c1::datastores}}.

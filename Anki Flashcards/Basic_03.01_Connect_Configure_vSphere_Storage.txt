@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:03.01_Connect_Configure_vSphere_Storage
+A workload needs shared storage from an approved NAS export. Which datastore type should the administrator choose?	Choose an NFS datastore. The NAS export is file storage mounted through the ESX NFS client and a VMkernel path.
+What is the key difference between VMFS and an NFS datastore?	VMFS is a filesystem created on suitable block storage such as an array LUN. NFS uses the NAS server's filesystem through an export and is not formatted with VMFS.
+A shared iSCSI LUN appears on one ESX host but not another. What should be checked before changing the datastore?	Compare the affected host's storage VMkernel path, initiator identity, target discovery or login, array-side mapping, port binding, and storage rescan with a working host.
+Why must a device's persistent identifier and capacity be compared with the change record before creating VMFS?	The checks prevent formatting the wrong device. A familiar name or similar capacity does not prove that the selected device is the approved empty volume.
+What does array-side LUN masking or mapping control?	It controls which authorized host initiators can access the logical block device. Fabric zoning or network reachability alone does not grant LUN access.
+In the traditional software iSCSI port-bound topology, why is one active uplink used per VMkernel port group?	It creates a deterministic relationship between each VMkernel interface and its physical path. The other uplinks are unused for that port group in this design.
+When should an administrator avoid applying the traditional iSCSI port-binding recipe?	Avoid it when the storage interfaces or targets are on different subnets or broadcast domains. Re-evaluate the topology and use the supported design for that layout.
+What is the safe response when a device already has an existing VMFS signature or snapshot/copy identity?	Treat it as an access or mount workflow, not as an empty device. Do not format or resignature it just because the device name is familiar.
+What must be verified after creating a shared VMFS datastore on one host?	Verify the datastore is mounted, expected capacity is visible, paths are healthy, and the same datastore identity is available on every intended host.
+Which IP address is used as the ESX identity for NFS export permissions?	The ESX VMkernel source address used by the NFS client, not the guest VM IP and not the vCenter Server address.
+A design requires confidentiality for supported NFS 4.1 storage traffic. Which security mode fits that requirement?	Use krb5p when the NAS, Kerberos prerequisites, and installed build support it. krb5 authenticates without privacy, while krb5i provides integrity without privacy.
+Why is a mounted NFS datastore not proof that a guest can write successfully?	Mount visibility does not prove NAS export write permissions, datastore read-only state, free capacity, the VM's selected disk, or guest filesystem write access.
+What is the first troubleshooting layer when a storage VMkernel cannot reach an iSCSI target?	Check the source VMkernel, VLAN and routing, end-to-end MTU, target IP, and TCP port 3260 before investigating VMFS.
+Why should a custom VM storage policy be selected during VM provisioning on VMFS or NFS?	The datastore-level default cannot be replaced like the vSAN or vVols model. Select a compatible custom policy for the VM or disk during provisioning or supported automation.
+What proves that vSphere storage is ready for a workload?	The intended hosts reach the correct backing, the datastore is safe and consistently visible, and a non-destructive workload operation succeeds.

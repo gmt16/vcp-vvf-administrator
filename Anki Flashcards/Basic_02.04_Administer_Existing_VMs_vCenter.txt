@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:02.04_Administer_Existing_VMs_vCenter
+A responsive VM needs a planned stop before an offline hardware change. Which power operation should be preferred first?	Shut Down Guest OS. Wait until the VM is actually powered off before making a setting that requires power-off.
+Why is an accepted vCenter task not enough evidence that a VM change is complete?	The task confirms an operation was accepted or completed at the vCenter layer; the VM runtime state, guest state, and application still need verification.
+What is the power-state prerequisite for enabling CPU Hot Add on a VM?	The VM must be powered off to change the CPU Hot Add enablement setting. Adding vCPUs later can then be performed online when the guest and capacity support it.
+What performance tradeoff should an administrator consider before enabling CPU Hot Add?	CPU Hot Add can deactivate vNUMA visibility for the VM, which can lead to less optimal scheduling in large VMs. Enable it when the operational need is real.
+After adding vCPUs or memory, what evidence proves the guest can use the new capacity?	Check the vCenter configuration task, confirm the guest recognizes the resource, and run an application acceptance test. A changed VM setting alone is insufficient.
+A VMDK was expanded but the guest volume is unchanged. What layer is missing?	The guest operating-system layer: rescan or discover the device as appropriate, then extend the partition, logical volume, and file system using the guest's supported procedure.
+Why should a vSphere snapshot not be treated as a backup?	A snapshot is a short-lived point-in-time rollback mechanism tied to the VM's storage chain. It adds storage and I/O work and is not an independent restoration copy.
+When is reverting to a snapshot appropriate, and what does it do?	Use Revert only when the recovery plan intentionally chooses the earlier state. It discards changes made after the selected snapshot.
+A rollback window has ended and the current VM state must remain. Which snapshot action fits?	Delete the snapshot or snapshots through the supported Snapshot Manager workflow, then monitor the resulting cleanup or consolidation.
+What should an administrator do when a VM reports that snapshot consolidation is needed?	Check the snapshot chain, datastore capacity, locks, and backup-tool interaction; start the supported consolidation and monitor it. Do not delete delta files manually.
+Why must snapshot deletion or consolidation be treated as a monitored operation?	It can be I/O-heavy, take time, affect workload performance, and require free datastore space. Interrupting it can damage the virtual-disk chain.
+A powered-on VM must change hosts while its files stay on the same datastore. What migration scope is used, and what are the core checks?	Choose Change compute resource only. Check vMotion connectivity, destination access to the existing datastore, CPU compatibility, destination network, capacity, and the task result.
+When is Change both compute resource and storage the correct vCenter migration choice?	When the VM must move to a new host or cluster and its files must also move to a different datastore. Validate both compute and storage prerequisites.
+What is the vMotion boundary for a VM using virtual hardware version 22?	ESX 9.0 supports virtual hardware version 22, but a version-22 VM can be moved by vMotion only to ESX 9.0 or later.
+What is the operational difference between Remove from Inventory and Delete from Disk?	Remove from Inventory unregisters the VM while retaining its files. Delete from Disk or destroying the VM is destructive and disposes of associated storage.

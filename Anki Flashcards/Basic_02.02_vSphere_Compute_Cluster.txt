@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:02.02_vSphere_Compute_Cluster
+What does a vSphere compute cluster aggregate?	It aggregates the compute resources of member ESX hosts into one managed resource for virtual machines. It does not turn local disks into shared storage.
+Which service restarts a protected VM after a host failure?	vSphere HA restarts the protected VM on an eligible surviving host, provided its capacity, storage, network, and compatibility requirements are satisfied.
+What is the difference between DRS and vSphere HA?	DRS selects initial placement and can recommend or execute resource-driven moves. HA responds to host failure by restarting protected VMs.
+A team wants automatic initial placement but administrator approval for balancing migrations. Which DRS mode should it choose?	Partially Automated: initial placement is automatic, while migration recommendations are presented for administrator review.
+Name two dependency checks for a planned vMotion between hosts.	Verify a usable vMotion VMkernel path between both hosts and confirm that the destination can access the VM files and provide the workload network. CPU compatibility and placement rules also matter.
+What problem does cluster-level EVC solve, and what does it not solve?	EVC presents a common CPU instruction baseline so supported same-vendor hosts from different CPU generations can run and live-migrate VMs. It does not repair network, storage, or device incompatibility.
+What does HA admission control protect?	It protects the configured failover-capacity requirement by preventing placement or power-on decisions that would leave insufficient capacity for the stated failure scenario.
+What is a resource reservation?	A reservation is a guaranteed CPU or memory amount for a VM or resource pool, subject to the surrounding hierarchy and eligible capacity.
+What is the operational effect of a resource limit?	A limit is an upper ceiling. A VM or pool cannot exceed its effective limit even when spare capacity exists.
+How do resource shares behave during contention?	Shares are relative weights among competing consumers. More shares can receive a larger portion of the contested resource, but shares do not create capacity or override a limit.
+Three hosts provide 100 usable memory units each. A workload needs 220 units after one host fails. Is the design sufficient?	No. The two-host survivor set provides only 200 units, so the design is short by 20 units and must add or free eligible capacity, reduce the requirement, or be rejected.
+What does a vLCM desired image represent in a new cluster?	It represents the planned host software state, potentially including the ESX base image, vendor add-on, firmware, and drivers. It does not replace hardware or network compatibility checks.
+Why can maintenance-mode entry be blocked even when the cluster has spare total capacity?	Evacuation must satisfy reservations, HA admission-control capacity, VM-host rules, powered-on VM constraints, and destination compatibility. A cluster total can hide a constrained eligible set.
+What evidence proves that adding hosts produced a usable cluster?	Record connected membership, lifecycle/image state, service settings, resolved warnings, a placement result, a vMotion result, a maintenance result, and a planned recovery result with task or event evidence.
+Why is enabling vSAN outside the scope of a compute-only cluster lesson?	vSAN is a separate storage service. The compute-only scenario already uses external shared storage, so creating the compute cluster does not require enabling or claiming vSAN devices.

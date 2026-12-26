@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:03.04_vSAN_Policies
+In vSAN 9.0, an IOPS limit for an object is a {{c1::ceiling}}, not a guaranteed minimum service rate.
+In a vSAN storage policy, {{c1::object space reservation}} commits capacity for the disk; it does not provide data redundancy.
+For a vSAN 9.0 workload that must survive a complete site loss, local FTT alone is insufficient; the design needs {{c1::a supported stretched topology and suitable site disaster tolerance rules}}.
+A vSAN policy with {{c1::FTT=0}} requests no data redundancy, so a single host or disk failure can make affected objects unavailable.
+vSAN ESA Auto-Policy Management was introduced in 8 U1; the separate Auto-RAID feature belongs to {{c1::9.1}}, beyond the 9.0 exam baseline.

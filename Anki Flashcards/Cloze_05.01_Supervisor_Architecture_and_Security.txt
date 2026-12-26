@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:05.01_Supervisor_Architecture_and_Security
+In a Kubernetes control plane, {{c1::etcd}} stores API data.
+Kubernetes {{c1::controllers}} reconcile desired and observed state.
+The Kubernetes {{c1::scheduler}} assigns unscheduled Pods to suitable nodes.
+In VVF 9.0, Supervisor can be updated independently of {{c1::vCenter}}, subject to compatibility requirements.
+Adding Supervisor control-plane replicas primarily addresses {{c1::availability}}, rather than tenant authorization.

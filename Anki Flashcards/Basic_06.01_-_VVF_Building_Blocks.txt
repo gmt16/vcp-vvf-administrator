@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:06.01_-_VVF_Building_Blocks
+In VVF 9.0, how do ESX and vCenter divide compute responsibilities?	ESX executes virtual machines on physical hosts. vCenter provides centralized management of hosts, clusters and VM inventory.
+In VVF 9.0, how does vSAN differ from the storage views in VCF Operations?	vSAN supplies shared software-defined storage. Operations provides visibility and analysis of storage and other infrastructure.
+In VVF 9.0, how are Supervisor, VKS and a Kubernetes workload cluster related?	Supervisor provides the infrastructure control plane. VKS runs as a Supervisor Service that provisions Kubernetes workload clusters.
+A VVF 9.0 administrator needs both a utilization trend and the exact error message for an incident. Which evidence sources fit?	Use VCF Operations measurements for the trend and Operations for Logs records for the event message.
+Why does a VVF 9.0 design still need VCF Operations when another product handles performance monitoring?	The 9.0 subscription licensing workflow uses VCF Operations and the VCF Business Services Console.
+What 9.0 relationship can be required for VCF Operations for Logs licensing?	At least one vCenter 9.0 log source licensed with VVF or VCF must be integrated as a log source; deployment or login alone is not proof of licensing.
+A VCF Operations 9.0 dashboard is empty after adding a vCenter. What should be checked before assuming workloads are idle?	Check the vCenter integration, adapter collection state and fresh measurements for the intended objects. Missing data is not proof of zero utilization.
+Must every VM in a VVF 9.0 environment use vSAN because vSAN is included?	No. Supported external storage designs are possible; identify the actual datastore and validate the chosen deployment method.
+Why does inclusion of Kubernetes capabilities in VVF 9.0 not prove developers can provision clusters?	Supervisor, a compatible VKS service, namespace access and required resources must be configured and verified.
+In a vSphere compute design, how does a cluster differ from a host?	A host is a physical server running the hypervisor. A cluster is a logical group of hosts, not an additional physical execution layer.
+What observation verifies that an expected source is sending logs to Operations for Logs 9.0?	Recent records from that source within the expected time range. A successful appliance login alone does not verify ingestion.
+What supported VVF 9.0 option exists when the automated Installer workflow does not fit the required Operations deployment architecture?	Deploy VCF Operations manually from its OVA package and register vCenter, following the applicable supported manual workflow.
+When selecting VKS for a VVF 9.0 environment, why is matching the product version number to 9.0 insufficient?	VKS has a separate release lifecycle. Verify compatibility with the installed Supervisor and vCenter versions.
+How does a vSphere Namespace differ from a namespace inside a Kubernetes workload cluster?	A vSphere Namespace controls infrastructure consumption and access. A workload-cluster namespace organizes Kubernetes resources inside that cluster.
+When correlating Operations measurements with log records for an incident, what context must match?	Match the affected object or source identity and the time interval. Correlation supports investigation but does not alone prove causation.

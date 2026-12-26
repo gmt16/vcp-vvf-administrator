@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Course index</title>
+<style>
+:root{--bg:#f5f7fb;--paper:#fff;--ink:#172033;--muted:#536078;--line:#dce3ee;--blue:#0759a8;--bluebg:#eaf3ff;--green:#176b48;--greenbg:#eaf7f0;--amber:#875600;--amberbg:#fff5dc;--code:#111827;--navy:#092f58;--header-text:#e6f1ff;--header-border:#ffffff55;--secondary:#33415c;--warning-border:#c18416;--incorrect:#a33b28;--button-hover:#064782;--option-hover:#f2f6fb;--focus:#f0b429;--table-head:#f0f4fa;--inline-code:#eef2f7;--code-text:#e5edf8;--diagram:#fbfcff;--tag-bg:#edf2f8;--tag-text:#34435c;--shadow:0 8px 28px rgba(22,40,70,.07)}
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,sans-serif }
+main { max-width:960px; margin:clamp(16px,5vw,64px) auto; padding:0 16px }
+section { background:var(--paper); border:1px solid var(--line); border-radius:14px; margin-bottom:22px; box-shadow:var(--shadow); overflow:hidden }
+#course > summary { background:linear-gradient(125deg,var(--navy),var(--blue)); color:var(--paper); padding:24px }
+summary { cursor:pointer; padding:14px 18px; font-weight:650; overflow-wrap:anywhere }
+h1,h2 { line-height:1.25 }
+summary h1 { display:inline; font-size:clamp(1.4rem,3vw,2rem) }
+h2 { margin:0; font-size:1.3rem }
+.count { display:inline-block; padding:2px 10px; border-radius:14px; background:var(--bluebg); color:var(--navy); margin-left:10px; font-size:.83rem; white-space:nowrap; font-variant-numeric:tabular-nums }
+.module,.toolbar { border-top:1px solid var(--line) }
+ul { list-style:none; margin:0; padding:0 20px 10px }
+li { padding:9px 0; overflow-wrap:anywhere }
+li + li { border-top:1px solid var(--line) }
+a { color:var(--blue) }
+.mark { color:var(--green); background:var(--greenbg); border-radius:4px; margin-right:.35em; padding:0 .2em; font-variant-emoji:text }
+button,.file { font:inherit; font-size:.9rem; font-weight:600; background:var(--paper); color:var(--blue); border:1px solid var(--line); border-radius:7px; padding:7px 12px; cursor:pointer }
+button:hover,.file:hover { background:var(--bluebg) }
+:focus-visible,.file:focus-within { outline:3px solid var(--focus); outline-offset:2px }
+.toolbar,.section-head,footer { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px 18px }
+.section-head { justify-content:space-between }
+.exam { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+.exam a:first-of-type { flex:1 1 240px }
+.score,#status { color:var(--muted) }
+.file { position:relative }
+.file input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer }
+#status,#storage { margin:0 18px 8px }
+#storage { color:var(--amber) }
+</style>
+</head>
+<body>
+<main>
+<noscript>Enable JavaScript to use the course index.</noscript>
+<section><details id="course" open><summary><h1 id="course-title"></h1><span class="count" id="total"></span></summary><div id="modules"></div></details>
+<div class="toolbar"><button id="reset-course">Reset Course Progress</button></div></section>
+<section id="exam-section" hidden><div class="section-head"><h2>Exams</h2><button id="reset-exams">Reset All Exams</button></div><ul id="exams"></ul></section>
+<footer><button id="backup">Export progress</button><label class="file">Import progress or exam result<input id="import" type="file" accept=".json,application/json"></label></footer>
+<p role="status" id="status"></p><p role="alert" id="storage"></p>
+</main>
+<script id="index-catalog" type="application/json">{"version":1,"id":"afc3646d-a5ea-44d1-92b6-c9b52c205323","title":"VMware vSphere Foundation 9.0 - VCP-VVF 2V0-16.25","modules":[{"title":"01 - Understanding Virtualization","lessons":[{"id":"f98bc306-6dd5-4911-9ad4-56ab93364cba","key":"01.01","title":"01.01 - Explain How Virtualization Separates Workloads from Physical Hardware","file":"01 - Understanding Virtualization/01.01 - Explain How Virtualization Separates Workloads from Physical Hardware.html","hash":"7a90e1a98e52eb761b55e8043970de2b2d5c3dbdf0d040ef7daac952a6216b4e"},{"id":"be2c3010-6f97-48bb-981d-5af5d41a15a9","key":"01.02","title":"01.02 - Match Virtualization to Workload Scenarios","file":"01 - Understanding Virtualization/01.02 - Match Virtualization to Workload Scenarios.html","hash":"05ee1f9b4e0aecb7c26af9f2871bec16d71ae97c7f93572cc503878de509b035"},{"id":"aad896a2-4e9a-4327-9a4a-83070a64c285","key":"01.03","title":"01.03 - Evaluate the Benefits and Tradeoffs of Virtualization","file":"01 - Understanding Virtualization/01.03 - Evaluate the Benefits and Tradeoffs of Virtualization.html","hash":"029c776bb6b6f11d9dfe5d0724d948077ea4009b087b2c1b024323abf4dd94db"}],"id":"498d2a91-e0cf-497a-a75f-61533d600a75"},{"title":"02 - Deploying and Managing vSphere Compute","lessons":[{"id":"b548543f-ca1e-45b2-bfcc-e99b05ddb21b","key":"02.01","title":"02.01 - Install and Configure ESX and vCenter for VVF","file":"02 - Deploying and Managing vSphere Compute/02.01 - Install and Configure ESX and vCenter for VVF.html","hash":"39359fd01acc54fb01dc5b2b41a4b064208b4f76edc984e9709ab90c455c3d1b"},{"id":"cfa34efe-5bc2-43e7-b10c-7795fbc3e08c","key":"02.02","title":"02.02 - Build and Configure a vSphere Compute Cluster","file":"02 - Deploying and Managing vSphere Compute/02.02 - Build and Configure a vSphere Compute Cluster.html","hash":"e4d671bbddd01092fa31d8c89bef8a9f481feb8b27e2b9366a9f4381ecef3b1c"},{"id":"dad2eeb0-74b6-4545-ad68-566a8921de72","key":"02.03","title":"02.03 - Provision and Configure Virtual Machines","file":"02 - Deploying and Managing vSphere Compute/02.03 - Provision and Configure Virtual Machines.html","hash":"3361153f9c7fd40d3ab54a8bfe5b068d83a4e7c2e02428d2c244c318516008d0"},{"id":"86607e6e-00af-4120-b66e-0b5413fbb77c","key":"02.04","title":"02.04 - Administer Existing Virtual Machines with vCenter","file":"02 - Deploying and Managing vSphere Compute/02.04 - Administer Existing Virtual Machines with vCenter.html","hash":"b0ba552af47fd0241490a79ce9ce1832b01e2d663084ee540b59f958a4a48904"},{"id":"7e338056-8a29-4a04-8838-b9675155f235","key":"02.05","title":"02.05 - Perform Routine vCenter Administration","file":"02 - Deploying and Managing vSphere Compute/02.05 - Perform Routine vCenter Administration.html","hash":"8c5ceff6aed897a08bc9907715f9352ca814bdc5f608ad510f79d19b804249d7"},{"id":"f27b8146-8230-4bfd-bf3b-63f763cd88dd","key":"02.06","title":"02.06 - Organize and Distribute Deployment Content with Content Libraries","file":"02 - Deploying and Managing vSphere Compute/02.06 - Organize and Distribute Deployment Content with Content Libraries.html","hash":"48ec20bee5e82bb4a018621a0284580239cde073bf35dc87a8ae2616c691e9d1"},{"id":"d553582a-73a8-4bda-9942-388e91e71629","key":"02.07","title":"02.07 - Apply Encryption to Protect Workloads and Infrastructure","file":"02 - Deploying and Managing vSphere Compute/02.07 - Apply Encryption to Protect Workloads and Infrastructure.html","hash":"7fc290ca70b4f5776c5551ecab60b2f4b469c26e9a69eaa85254220192fde516"},{"id":"6b85d1c2-173a-4831-afed-b8848cbabb14","key":"02.08","title":"02.08 - Allocate CPU and Memory with Resource Pools","file":"02 - Deploying and Managing vSphere Compute/02.08 - Allocate CPU and Memory with Resource Pools.html","hash":"e38934834da084cc9c4c8e6a5fc04c02b67e6c9306d671c80ce99f46f3cb5926"},{"id":"c299b5f7-7779-4123-b29f-43bf1fa5466a","key":"02.09","title":"02.09 - Manage a Multi-VM Application with a vSphere vApp","file":"02 - Deploying and Managing vSphere Compute/02.09 - Manage a Multi-VM Application with a vSphere vApp.html","hash":"11b8184fdcfe71736f00151b3aa0a53699c6a3dab75099f75a4b00ef650d4fe3"}],"id":"1b8452b6-2c62-448e-8950-f43947962cc9"},{"title":"03 - Configuring vSphere Storage and vSAN","lessons":[{"id":"2c5d2215-2205-4040-b6af-bbbd3303fb6e","key":"03.01","title":"03.01 - Connect and Configure Storage for vSphere Workloads","file":"03 - Configuring vSphere Storage and vSAN/03.01 - Connect and Configure Storage for vSphere Workloads.html","hash":"63dd87a84960356e56a6eb5577cd4336a0f95ab345705296b9f0acffe1f4c7da"},{"id":"29cfd4cf-77d0-48b1-a6d7-f7863fb92b94","key":"03.02","title":"03.02 - Choose between vSAN ESA and OSA for a Scenario","file":"03 - Configuring vSphere Storage and vSAN/03.02 - Choose between vSAN ESA and OSA for a Scenario.html","hash":"7bbf6f97a34cfcb141332fb198657dcbf1b16865a1ac67bdc3e8878efdc48372"},{"id":"fc0cd836-81c3-44f6-b44e-1618f2a321de","key":"03.03","title":"03.03 - Prepare and Deploy a vSAN Cluster","file":"03 - Configuring vSphere Storage and vSAN/03.03 - Prepare and Deploy a vSAN Cluster.html","hash":"016da9061c72be396133c623e3b62bdc0710e8911861b69b8b1980c27440ff70"},{"id":"aed42588-f274-4ea0-be99-67b2fedeb431","key":"03.04","title":"03.04 - Create and Apply vSAN Policies for Workload Requirements","file":"03 - Configuring vSphere Storage and vSAN/03.04 - Create and Apply vSAN Policies for Workload Requirements.html","hash":"9d101a5cffcebaae3837376ca939e0c0f2fda9266ffd76db9a1b9321708d5e4c"},{"id":"fea24ef3-0988-493e-94d2-f6209e89f79d","key":"03.05","title":"03.05 - Select vSAN Data Protection and Availability Options","file":"03 - Configuring vSphere Storage and vSAN/03.05 - Select vSAN Data Protection and Availability Options.html","hash":"59fe182c57544cb5f53f089c21492679775bd005f57313d94367619baf7398d4"},{"id":"a14814e6-5dea-4f01-b92c-84bc68a32fc6","key":"03.06","title":"03.06 - Explain vSAN Capacity Efficiency Choices","file":"03 - Configuring vSphere Storage and vSAN/03.06 - Explain vSAN Capacity Efficiency Choices.html","hash":"a188211034a7ee1c96d18170a3c93b42bbda1bfbaa612b44965f8a9be707431b"},{"id":"599123ae-7ddc-4168-8fb1-cfc29b2d1778","key":"03.07","title":"03.07 - Design and Verify Gold, Silver, and Bronze vSAN Storage Policies","file":"03 - Configuring vSphere Storage and vSAN/03.07 - Design and Verify Gold, Silver, and Bronze vSAN Storage Policies.html","hash":"bc66d6414cbf24bcd102e2e2efb139ee20c98c59c48ee0d60031ba240a85ba11"}],"id":"f9666477-4b46-4bb7-8553-51d7aed1c8cb"},{"title":"04 - Understanding VVF Networking","lessons":[{"id":"f733ad7b-6006-46d2-a767-9827695f9f21","key":"04.01","title":"04.01 - Select VVF Network Components for a Scenario","file":"04 - Understanding VVF Networking/04.01 - Select VVF Network Components for a Scenario.html","hash":"39445be65c34ae364f5925f458902d6b38d76351d91b729f0e06f7bbb6f6dfc7"},{"id":"839301d6-3522-4d25-ab58-a327ec900257","key":"04.02","title":"04.02 - Validate VLANs, Uplink Failover, and VMkernel Connectivity","file":"04 - Understanding VVF Networking/04.02 - Validate VLANs, Uplink Failover, and VMkernel Connectivity.html","hash":"d5bcf09a48601af64cd61ce646c815f2a5c0e5eb5b14ff51175614c6181e2e92"}],"id":"07f824a7-bdd0-41af-b293-ff75fe8363f7"},{"title":"05 - Understanding Supervisor and Kubernetes Services","lessons":[{"id":"a3a54422-2bf8-46ba-bfc8-8e1825a512f9","key":"05.01","title":"05.01 - Explain Supervisor Architecture and Security Boundaries","file":"05 - Understanding Supervisor and Kubernetes Services/05.01 - Explain Supervisor Architecture and Security Boundaries.html","hash":"7694b8ccb8bfb9768ed9f3ecd6168fdf3a8be4c3a3f0e22852c29452658ecbfb"},{"id":"b0c1daf5-b018-407a-9869-dc4a892a9270","key":"05.02","title":"05.02 - Compare Supervisor Topologies and Infrastructure Dependencies","file":"05 - Understanding Supervisor and Kubernetes Services/05.02 - Compare Supervisor Topologies and Infrastructure Dependencies.html","hash":"68a7f4ff13ea8806f5609074d032f87d58be8e825c0f3186823beacfd2b77d19"},{"id":"5bbbeb36-d1d9-4320-91dc-7583907a99cf","key":"05.03","title":"05.03 - Distinguish Built-in and Optional Supervisor Services","file":"05 - Understanding Supervisor and Kubernetes Services/05.03 - Distinguish Built-in and Optional Supervisor Services.html","hash":"2d40b9e27fcdc19900beb6cf449b0e22b1a9cfc23d70d6f65b059a3b89edb5d0"},{"id":"64bd89b5-bce4-4995-816f-0e9f82dfd895","key":"05.04","title":"05.04 - Explain VKS Provisioning and Administration Workflows","file":"05 - Understanding Supervisor and Kubernetes Services/05.04 - Explain VKS Provisioning and Administration Workflows.html","hash":"b0c2d18417202ad56d3bd428b342a4b88be01eb460d7d4643c9e2c48c1b945c1"}],"id":"09957bff-1fa4-41f8-af3d-2a0a2f9e873b"},{"title":"06 - Deploying the VVF Platform","lessons":[{"id":"e0bf5dd4-5b1d-46b2-b54b-a39ec8cef529","key":"06.01","title":"06.01 - Identify the Building Blocks of a VVF Environment","file":"06 - Deploying the VVF Platform/06.01 - Identify the Building Blocks of a VVF Environment.html","hash":"b520ad72134f91d1706361bbc92c06c7734e7dbe52ae8c8d3c4fbe2bd4f6f02b"},{"id":"8ea747c7-4d3f-46a3-bb69-3e82683d1555","key":"06.02","title":"06.02 - Explain an End-to-End VVF Deployment Scenario","file":"06 - Deploying the VVF Platform/06.02 - Explain an End-to-End VVF Deployment Scenario.html","hash":"874d21709b72680e35c5ed9d91f6737d9e463137628f4ea12fa614aea84be1e0"},{"id":"a318a5ae-3393-4955-a815-74e25e55d1c3","key":"06.03","title":"06.03 - Enable and Configure Supervisor on a Cluster","file":"06 - Deploying the VVF Platform/06.03 - Enable and Configure Supervisor on a Cluster.html","hash":"e2b19554eb364cec700b76dd6dadbde2ca37ccf15d158fa7c0a9e1fdf42593c2"}],"id":"2d0607f0-0c8f-4a5e-8791-b9de36292e0c"},{"title":"07 - Managing VVF Access and Lifecycle","lessons":[{"id":"aaec81bd-1577-45cc-a6b0-ae5351bbbc0a","key":"07.01","title":"07.01 - Configure Identity and Permissions across VVF","file":"07 - Managing VVF Access and Lifecycle/07.01 - Configure Identity and Permissions across VVF.html","hash":"c6b17076a0fe709482db1b60c42b1d997c860704d2860dad299ab1a41e7ffc74"},{"id":"67090f6a-90db-4119-ac23-06ebcd8fe09f","key":"07.02","title":"07.02 - Configure and Verify VVF Licensing","file":"07 - Managing VVF Access and Lifecycle/07.02 - Configure and Verify VVF Licensing.html","hash":"4a87c83bde6794890615a5bcd24c0b155f7bcc872f16607b7ec9840dd8b362e0"},{"id":"f3ba8765-cef2-448b-a2d5-b35b67fc9f3d","key":"07.03","title":"07.03 - Maintain Certificate Trust across VVF Components","file":"07 - Managing VVF Access and Lifecycle/07.03 - Maintain Certificate Trust across VVF Components.html","hash":"57438d33eca2596e143490cb93ca6e0e14f153af412b1a1c6557bc4fe19d502a"},{"id":"564177e3-56f6-4c64-acc1-afd257a68b8a","key":"07.04","title":"07.04 - Plan and Execute VVF Lifecycle Maintenance","file":"07 - Managing VVF Access and Lifecycle/07.04 - Plan and Execute VVF Lifecycle Maintenance.html","hash":"10c8664d60ae6a6a10ac5f7669351bbc00bba3433c53a94c4f37ddd8356e0989"}],"id":"146eeb80-0766-4c99-a8e3-f7990be28b3e"},{"title":"08 - Operating VVF with VCF Operations and Logs","lessons":[{"id":"f1cd37ce-0e77-477b-b442-977fe295e565","key":"08.01","title":"08.01 - Choose Operations and Logging Tools for an Operational Need","file":"08 - Operating VVF with VCF Operations and Logs/08.01 - Choose Operations and Logging Tools for an Operational Need.html","hash":"1aa954ab59acb37135f44f5817f97bb957cfe0f248439f6dd21cd042e13da0a8"},{"id":"99027517-765f-4795-af06-4c4abb0f8eae","key":"08.02","title":"08.02 - Explain VCF Operations Cluster Roles and Deployment Choices","file":"08 - Operating VVF with VCF Operations and Logs/08.02 - Explain VCF Operations Cluster Roles and Deployment Choices.html","hash":"98b2d681475c76b75baf0a6b46f7f59de8ce5f0fd144ae86900a0965d2f0d78f"},{"id":"a17958fe-14e5-40f0-a8b8-580e8b231b8d","key":"08.03","title":"08.03 - Explain VCF Operations for Logs Cluster Roles and Deployment Choices","file":"08 - Operating VVF with VCF Operations and Logs/08.03 - Explain VCF Operations for Logs Cluster Roles and Deployment Choices.html","hash":"2884933b2c5876870006ad51c631ea47c7b201f0c1bb3eeb7e6509192eba0d51"},{"id":"aeaeb7b0-7101-4ea2-967e-4ff8f69ba606","key":"08.04","title":"08.04 - Distinguish Measurements, Object Attributes, and Log Records","file":"08 - Operating VVF with VCF Operations and Logs/08.04 - Distinguish Measurements, Object Attributes, and Log Records.html","hash":"2fa28fcb33bb1d0d51858066220e412129a852f9bf1ccac61b192abbc53a1a43"},{"id":"21e5eca6-8248-4392-9e1f-a20366239aaf","key":"08.05","title":"08.05 - Build Tailored Views and Reports in VCF Operations","file":"08 - Operating VVF with VCF Operations and Logs/08.05 - Build Tailored Views and Reports in VCF Operations.html","hash":"c01e9d3d075b081c25b782403807864cbe43c1b5cde70151554032473c7953ab"},{"id":"e1830d93-a9f0-4ba9-aae4-d724c5ae76ba","key":"08.06","title":"08.06 - Build and Share VCF Operations Dashboards","file":"08 - Operating VVF with VCF Operations and Logs/08.06 - Build and Share VCF Operations Dashboards.html","hash":"fc50d68e3e3539ced618372047ace23ec2d836d2c94f780ed394b07c4c5c663c"},{"id":"527d224a-5ae9-44a6-ac0d-5df52c9ef83a","key":"08.07","title":"08.07 - Configure Actionable Alerts in VCF Operations","file":"08 - Operating VVF with VCF Operations and Logs/08.07 - Configure Actionable Alerts in VCF Operations.html","hash":"2bbd7a948c95de5f9e67d79ecc3d293e7abbd0cba55227599928a93827374080"},{"id":"5618b78b-ccc2-4662-b4c2-03583c959adb","key":"08.08","title":"08.08 - Investigate Log Events from VCF Operations","file":"08 - Operating VVF with VCF Operations and Logs/08.08 - Investigate Log Events from VCF Operations.html","hash":"97c062ffd655bce00739b404c1286ed8d8079aa18020971d3aa4ad8087f4cd59"},{"id":"7869381c-456d-45b8-8c64-3a77cb83b078","key":"08.09","title":"08.09 - Build and Share Dashboards in VCF Operations for Logs","file":"08 - Operating VVF with VCF Operations and Logs/08.09 - Build and Share Dashboards in VCF Operations for Logs.html","hash":"5ae7a55175cc88f7b5691901c2f222cde62b8cef100900282bdd5c3c3f8de2b9"},{"id":"5d39c5a3-4ad5-486b-8b36-eeb6c5353b39","key":"08.10","title":"08.10 - Analyze Records with Explore Logs","file":"08 - Operating VVF with VCF Operations and Logs/08.10 - Analyze Records with Explore Logs.html","hash":"b26ba6b2356db98d2dd343e6837e3eea3c2ec4e0158dac4d3f52a0b0542f0540"},{"id":"ec085cd3-1b89-42c2-87a8-53f65c5b27c6","key":"08.11","title":"08.11 - Configure Cost and Price Models in VCF Operations","file":"08 - Operating VVF with VCF Operations and Logs/08.11 - Configure Cost and Price Models in VCF Operations.html","hash":"d152857b62760a688cd28f3ec7d1d54739b10b1f1e5b2fc3a6177306e90c8515"},{"id":"d56dbd01-e72f-46bf-abf7-1dd431d75682","key":"08.12","title":"08.12 - Configure Data Integrations in VCF Operations","file":"08 - Operating VVF with VCF Operations and Logs/08.12 - Configure Data Integrations in VCF Operations.html","hash":"99a72372c1dce26b4cc32b26025f7f1fecd526e588cb6cc874a4d14a5a63fbbe"},{"id":"6f77f538-7eff-49f2-9948-c709509399c6","key":"08.13","title":"08.13 - Observe vSAN through VCF Storage Operations","file":"08 - Operating VVF with VCF Operations and Logs/08.13 - Observe vSAN through VCF Storage Operations.html","hash":"bab8b09dbe15ad4ed7a9ca6302860714e8e40dc1a45905ef5656db3e9461b7cb"},{"id":"01c988b0-f289-468d-b687-7dd08a97f891","key":"08.14","title":"08.14 - Configure Policy Behavior in VCF Operations","file":"08 - Operating VVF with VCF Operations and Logs/08.14 - Configure Policy Behavior in VCF Operations.html","hash":"7065a2395d48e7e5edda66bd6954ee04a4f0b7d6ee521f1e890ff303605aa92e"},{"id":"05a31d03-7e1c-4e11-97f0-f62c92e2ccc7","key":"08.15","title":"08.15 - Monitor Applications in VCF Operations","file":"08 - Operating VVF with VCF Operations and Logs/08.15 - Monitor Applications in VCF Operations.html","hash":"f41f2975e053a04cf232b8eb4def148b397bfe7b9b9efd77154f7956d7c60b3e"},{"id":"4a6c5bd7-c59d-40e6-9b8b-d28196c7fe80","key":"08.16","title":"08.16 - Enable and Validate Service Discovery in VCF Operations","file":"08 - Operating VVF with VCF Operations and Logs/08.16 - Enable and Validate Service Discovery in VCF Operations.html","hash":"aba6b9e630173649aeebf4748987aef5fdd6dedf010ba86faac67e4c2196e2aa"},{"id":"51fe8720-e3bb-4e15-a406-8cf01641e5bb","key":"08.17","title":"08.17 - Assess Security Configuration and Compliance in VCF Operations","file":"08 - Operating VVF with VCF Operations and Logs/08.17 - Assess Security Configuration and Compliance in VCF Operations.html","hash":"7da2456fc49f479b4ca79b9940ecf39fc379a60b9a27505f64b014efd0b8c099"},{"id":"b97b580f-0db0-4da8-8e4a-6cf4c9d63a74","key":"08.18","title":"08.18 - Connect VVF Components to the Operations and Logging Environment","file":"08 - Operating VVF with VCF Operations and Logs/08.18 - Connect VVF Components to the Operations and Logging Environment.html","hash":"44cd5a14e1a2c13362eafc24edc8356fdd0f35a69cf3ef2a8eebcfb3b354dd5c"}],"id":"7407548a-6aa5-4057-bea9-2354ba54359e"},{"title":"09 - Consuming Services and Automating Operations","lessons":[{"id":"cd32dfb5-dafd-43fa-abbb-c0a2147534bc","key":"09.01","title":"09.01 - Explain How to Deploy Supervisor-based Services in VVF","file":"09 - Consuming Services and Automating Operations/09.01 - Explain How to Deploy Supervisor-based Services in VVF.html","hash":"ef2345a43707498b61841fa5274ad0461b7917bb1da54317057b251d2f9c4e66"},{"id":"58e5a1cc-22af-49dd-a3d4-e69961220d1f","key":"09.02","title":"09.02 - Select Automation Scenarios for VCF Operations Orchestrator","file":"09 - Consuming Services and Automating Operations/09.02 - Select Automation Scenarios for VCF Operations Orchestrator.html","hash":"721382f50fc79285343e53b76acfcdf24326e3b49bb1acb2145dfe6c8230e916"}],"id":"f98b1650-2f51-4474-acb1-2784df8c4e2a"}],"exams":[{"id":"a665a2fa-a169-49bb-9dd4-f14e90d8ad6f","key":"exam-001","title":"VMware vSphere Foundation 9.0 Administrator (2V0-16.25) · 1","sourceTitle":"VMware vSphere Foundation 9.0 Administrator (2V0-16.25) · 1","files":["Exams/exam-001.html"]},{"id":"acf930da-7694-40b1-8637-181a50472d21","key":"exam-002","title":"VMware vSphere Foundation 9.0 Administrator (2V0-16.25) · 2","sourceTitle":"VMware vSphere Foundation 9.0 Administrator (2V0-16.25) · 2","files":["Exams/exam-002.html"]},{"id":"cacc9116-7bf7-4327-9cdf-4be3b1834ebb","key":"exam-003","title":"VMware vSphere Foundation 9.0 Administrator (2V0-16.25) · 3","sourceTitle":"VMware vSphere Foundation 9.0 Administrator (2V0-16.25) · 3","files":["Exams/exam-003.html"]}]}</script>
+<script>(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const catalog = JSON.parse(byId('index-catalog').textContent);
+  const lessons = catalog.modules.flatMap(m => m.lessons);
+  const revising = (catalog.revising ?? []).flatMap(m => m.lessons);
+  const known = new Set([...lessons, ...revising, ...catalog.exams].map(item => item.id));
+  const examIds = new Set(catalog.exams.map(e => e.id));
+  const prefix = 'learning-index/v1/' + catalog.id + '/';
+  const resultType = 'learning-index/result-v1', backupType = 'learning-index/backup-v1';
+  const state = new Map(), sessions = new Map(), ui = new Map();
+  let persistent = true;
+  function storageFailed() {
+    persistent = false;
+    byId('storage').textContent = 'Browser storage is unavailable. Export progress before closing and import it next time.';
+  }
+  function validReceipt(r) {
+    return r?.type === resultType && r.course === catalog.id && examIds.has(r.exam)
+      && /^[0-9a-f]{32}$/.test(r.attempt) && Number.isSafeInteger(r.finished) && r.finished > 0
+      && Number.isFinite(r.score) && r.score >= 0 && r.score <= 100;
+  }
+  function valid(id, value) {
+    if (!known.has(id)) return false;
+    if (!examIds.has(id)) return value === true;
+    return validReceipt(value) && value.exam === id || value?.reset > 0 && Number.isSafeInteger(value.reset);
+  }
+  function read(id) {
+    if (persistent) {
+      try {
+        const raw = localStorage.getItem(prefix + id);
+        const value = raw === null ? null : JSON.parse(raw);
+        if (valid(id,value)) state.set(id,value); else state.delete(id);
+      } catch { storageFailed(); }
+    }
+    return state.get(id);
+  }
+  function write(id, value) {
+    if (value == null) state.delete(id); else state.set(id,value);
+    if (!persistent) return;
+    try {
+      if (value == null) localStorage.removeItem(prefix + id);
+      else localStorage.setItem(prefix + id, JSON.stringify(value));
+    } catch { storageFailed(); }
+  }
+  try {
+    const probe = prefix + 'probe';
+    localStorage.setItem(probe,'1');
+    localStorage.removeItem(probe);
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith(prefix) && !known.has(key.slice(prefix.length))) localStorage.removeItem(key);
+    }
+  } catch { storageFailed(); }
+
+  function el(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function icon(parent) {
+    const mark = el('span','✔','mark');
+    mark.setAttribute('aria-label','Completed');
+    mark.hidden = true;
+    parent.prepend(mark);
+    return mark;
+  }
+  function link(title, file) {
+    const a = el('a',title);
+    a.href = './' + file.split('/').map(encodeURIComponent).join('/');
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+  }
+  function note(message) { byId('status').textContent = message; }
+  document.title = catalog.title;
+  byId('course-title').textContent = catalog.title;
+  const courseMark = icon(byId('course-title'));
+  for (const m of catalog.modules) {
+    const details = el('details',undefined,'module'), summary = el('summary',m.title);
+    const count = el('span','','count'), list = el('ul');
+    ui.set(m.id,{mark:icon(summary), count});
+    summary.append(count);
+    for (const lesson of m.lessons) {
+      const a = link(lesson.title,lesson.file), li = el('li');
+      const complete = () => { write(lesson.id,true); refresh(); };
+      a.addEventListener('click',complete);
+      a.addEventListener('auxclick',e => { if (e.button === 1) complete(); });
+      ui.set(lesson.id,{mark:icon(a)});
+      li.append(a); list.append(li);
+    }
+    details.append(summary,list); byId('modules').append(details);
+  }
+  byId('exam-section').hidden = catalog.exams.length === 0;
+  for (const exam of catalog.exams) {
+    const li = el('li',undefined,'exam');
+    exam.files.forEach((file,index) => {
+      const a = link(index ? file.split('/').pop() : exam.title,file);
+      a.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const channel = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8,'0')).join('');
+        const tab = window.open(a.href + '#index=' + channel,'_blank');
+        if (tab) { event.preventDefault(); sessions.set(channel,{tab,id:exam.id}); }
+      });
+      li.append(a);
+    });
+    const score = el('span','','score'), reset = el('button','Reset Individual Exam');
+    reset.setAttribute('aria-label','Reset Individual Exam — ' + exam.title);
+    reset.onclick = () => {
+      if (confirm('Reset the saved result for ' + exam.title + '?')) { write(exam.id,{reset:Date.now()}); refresh(); }
+    };
+    ui.set(exam.id,{mark:icon(li.firstChild),score});
+    li.append(score,reset); byId('exams').append(li);
+  }
+  function progress(mark,label,done,total) {
+    mark.hidden = total === 0 || done !== total;
+    const percent = total ? Math.round(100 * done / total) : 0;
+    label.textContent = done + '/' + total + ' · ' + percent + '%';
+  }
+  function refresh() {
+    for (const l of revising) read(l.id);
+    let totalDone = 0;
+    for (const m of catalog.modules) {
+      let done = 0;
+      for (const l of m.lessons) {
+        const complete = read(l.id) === true;
+        ui.get(l.id).mark.hidden = !complete;
+        if (complete) done++;
+      }
+      const {mark,count} = ui.get(m.id);
+      progress(mark,count,done,m.lessons.length);
+      totalDone += done;
+    }
+    progress(courseMark,byId('total'),totalDone,lessons.length);
+    for (const e of catalog.exams) {
+      const value = read(e.id), {mark,score} = ui.get(e.id);
+      mark.hidden = !validReceipt(value);
+      score.textContent = mark.hidden ? 'No completed attempt' : 'Last score · ' + value.score.toLocaleString(undefined,{maximumFractionDigits:2}) + '%';
+    }
+  }
+  byId('reset-course').onclick = () => {
+    if (confirm('Reset all lesson completions in this course?')) { [...lessons, ...revising].forEach(l => write(l.id,null)); refresh(); }
+  };
+  byId('reset-exams').onclick = () => {
+    if (confirm('Reset all exam scores and completions?')) { const reset = Date.now(); catalog.exams.forEach(e => write(e.id,{reset})); refresh(); }
+  };
+  function record(r) {
+    if (!validReceipt(r)) throw Error('This result does not match an exam in this course.');
+    const previous = read(r.exam);
+    if (previous?.attempt === r.attempt) return true;
+    if (previous?.reset >= r.finished || previous?.finished > r.finished) return false;
+    write(r.exam,r);
+    refresh();
+    return true;
+  }
+  addEventListener('message', event => {
+    const {channel,receipt} = event.data ?? {};
+    const session = sessions.get(channel);
+    if (!session || event.source !== session.tab || receipt?.exam !== session.id || !validReceipt(receipt)) return;
+    if (record(receipt)) session.tab.postMessage({type:'learning-index/ack',channel,attempt:receipt.attempt},'*');
+    sessions.delete(channel);
+  });
+  byId('backup').onclick = () => {
+    refresh();
+    const backup = {type:backupType, course:catalog.id, items:Object.fromEntries(state)};
+    const url = URL.createObjectURL(new Blob([JSON.stringify(backup)],{type:'application/json'}));
+    const a = el('a'); a.href = url; a.download = 'course-progress-' + catalog.id + '.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url),30000);
+  };
+  byId('import').onchange = async event => {
+    const input = event.target, file = input.files[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (data.type === resultType) {
+        note(record(data) ? 'Exam result recorded.' : 'A later attempt or reset already exists.');
+      } else {
+        if (data.type !== backupType || data.course !== catalog.id || !data.items || typeof data.items !== 'object' || Array.isArray(data.items))
+          throw Error('Choose a progress backup for this course or an exported exam result.');
+        const entries = Object.entries(data.items).filter(([id]) => known.has(id));
+        if (!entries.every(([id,v]) => valid(id,v))) throw Error('Invalid progress record in backup.');
+        if (confirm('Replace this course’s current progress with the saved backup?')) {
+          for (const id of known) write(id,data.items[id] ?? null);
+          refresh(); note('Progress restored.');
+        }
+      }
+    } catch (error) { note(error.message); }
+    finally { input.value = ''; }
+  };
+  addEventListener('storage',e => { if (!e.key || e.key.startsWith(prefix)) refresh(); });
+  addEventListener('pageshow',refresh);
+  refresh();
+})();
+</script>
+</body></html>

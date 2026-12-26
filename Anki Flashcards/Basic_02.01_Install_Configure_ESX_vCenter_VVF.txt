@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:02.01_Install_Configure_ESX_vCenter_VVF
+Why must ESX host management work before a fresh vCenter appliance can be deployed onto that host?	The host is the initial deployment target for the vCenter appliance VM, so its management path and credentials must already be usable.
+What does a supported-hardware check prove that a successful ESX boot does not?	It proves that the server adapters, controller, firmware, drivers and image combination is supported; a bootable installer alone does not prove that management hardware will work.
+What is the ESX 9.0 persistent boot-device minimum, and how is it different from datastore capacity?	ESX 9.0 requires at least 8 GB of persistent boot storage. A separate, larger capacity decision may be needed for a local VMFS datastore or workload storage.
+Which DNS evidence should be collected before deploying vCenter?	Forward and reverse lookups for the planned host and appliance FQDNs should agree with the deployment plan from the relevant management network.
+Why is ping alone insufficient to accept a vCenter deployment dependency?	Ping does not prove DNS identity, HTTPS access, certificate identity or application readiness.
+What connectivity design should replace NAT between vCenter and ESX hosts during installation?	Use the supported direct management connectivity between vCenter and the ESX hosts; NAT is not a supported workaround for that relationship.
+What is the essential DCUI sequence after installing ESX?	Authenticate in the DCUI, open Configure Management Network, select the intended adapter/VLAN, enter IPv4 and DNS values, apply the restart, then verify remote Host Client access.
+What must be verified after configuring NTP on an ESX host?	Verify both the time-service state and actual synchronization with the approved NTP source; a configured server list alone is insufficient.
+What is the difference between vCenter Stage 1 and Stage 2?	Stage 1 deploys the vCenter appliance VM. Stage 2 configures its services, time and identity, including the SSO domain.
+Which account context authorizes deployment onto an ESX host, and which signs in to vCenter inventory?	The host-local root account authorizes deployment onto ESX. The SSO administrator signs in to vCenter inventory; appliance root administers the appliance and VAMI.
+Why does this lesson use an existing non-vSAN datastore for the vCenter GUI installer exercise?	A documented vCenter 9.0 limitation affects the VCSA UI Installer's new-vSAN-cluster bootstrap option. Existing non-vSAN storage avoids that specific workflow boundary.
+How are vCenter compute and storage profiles selected?	Select the compute profile for host/VM inventory and CPU/memory, then select storage independently for database capacity and retained data.
+For 80 hosts and 800 VMs, what does the Small vCenter example use with Default versus Large storage?	Small fits the inventory with 4 vCPUs and 21 GB memory. Default storage is 734 GB; Large storage is 2,084 GB without changing the compute profile.
+What does VAMI add to a vSphere Client login as acceptance evidence?	VAMI, reached on port 5480 with appliance-local root, provides independent appliance health and time evidence.
+What licensing assumption must be avoided in a VVF 9.0 readiness review?	Entering a legacy 25-character key in vSphere Client is not proof of VVF 9.0 licensing. Follow the applicable VCF Operations registration and entitlement workflow.

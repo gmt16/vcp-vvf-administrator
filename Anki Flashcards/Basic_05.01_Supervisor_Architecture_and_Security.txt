@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:05.01_Supervisor_Architecture_and_Security
+In VVF 9.0, how does Supervisor differ from a VKS workload cluster?	Supervisor provides the infrastructure Kubernetes API and services for provisioning. A VKS cluster has its own control plane and API for its workloads.
+In a Supervisor-enabled vSphere environment, what remains vCenter's responsibility?	Infrastructure administration and visibility, including hosts, clusters and Supervisor configuration.
+Where do Supervisor control-plane VMs and VKS node VMs execute?	Both run on ESX infrastructure, although they have different control-plane and workload responsibilities.
+What is Spherelet in the vSphere Supervisor architecture?	The ESX-native Kubernetes integration agent, distinct from the kubelet running inside a VKS node VM.
+How does a vSphere Namespace differ from an application namespace inside a VKS cluster?	The vSphere Namespace governs infrastructure resources and access on Supervisor. The application namespace groups Kubernetes objects inside the workload cluster.
+A VKS node request is authorized but its guaranteed-class VM cannot satisfy a CPU reservation. What should be checked?	Check the hosting namespace limits and available unreserved host capacity. Additional API privileges do not supply compute capacity.
+With vCenter SSO permissions, what does Can view on a vSphere Namespace grant for VKS?	Read access to Supervisor namespace objects; it does not itself grant access inside the VKS workload clusters.
+With vCenter SSO permissions, why can Can edit on a vSphere Namespace be too broad for an application-only developer?	It permits VKS cluster lifecycle operations and grants cluster-admin inside the namespace's VKS clusters.
+In the vCenter SSO namespace model, what prerequisite enables an Owner to create vSphere Namespaces?	An administrator must configure namespace self-service in advance.
+Do Can edit or Owner permissions on a vSphere Namespace grant global Supervisor administration?	No. They also do not grant permission to modify namespace settings in the vSphere Client.
+A user needs to update Deployments in one VKS application namespace without managing cluster lifecycle. What access should be granted?	Scoped RBAC inside the workload cluster for the required application actions.
+A Kubernetes API operation is forbidden after login. Which context identifies the authorization boundary?	The authenticated identity and groups, API endpoint/context, target resource and namespace, and requested verb.
+What must accompany NetworkPolicy resources to enforce traffic isolation between VKS application namespaces?	A CNI implementation that supports those policies, appropriate policy rules, and verification of allowed and denied traffic.
+Why does securing application access alone leave a gap in a Supervisor environment?	Supervisor also bridges user-facing APIs, platform services and infrastructure management. Those communication paths require their own protection.
+How should later vCenter Server 9.1 Namespaces View/Owner terminology be used when studying the VVF 9.0 baseline?	Treat it as later release-context evidence for a similar least-privilege pattern; keep the VVF 9.0 baseline terminology and workflow unchanged.

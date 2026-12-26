@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:02.06_Content_Libraries
+Which Content Library model should headquarters use when it authors approved images for branch consumers?	A local published library. It remains the authoritative source while branch subscribed libraries consume its catalog.
+What does publishing a local Content Library provide?	It exposes the library as a source that other libraries can subscribe to; publishing does not grant deployment permissions.
+What is a subscribed library?	A vCenter-managed consumer library that follows a remote published library. It is not an independent upload destination.
+What does a Content Library publication password authenticate, and what does it not grant?	It authenticates access to the published subscription endpoint. It does not grant the consumer permission to deploy into inventory targets.
+What are the two independent synchronization choices for an ordinary subscribed library?	Automatic versus manual synchronization controls when metadata refresh starts; immediate versus on-demand download controls when item files are fetched.
+Why is a library-wide refresh insufficient evidence for an on-demand item?	The catalog metadata can refresh while the item's files remain uncached. Verify the specific item's local cache state.
+How do you stage an on-demand item before a planned WAN outage?	Synchronize the specific item with file content requested, wait for the asynchronous task to finish, and verify that the payload is cached locally.
+Why is a subscribed library not an independent backup?	Synchronization of a source-deleted item can remove the subscriber counterpart, so authoritative content needs separate protection.
+How do OVF/OVA distribution and native VMTX distribution differ?	OVF/OVA uses ordinary publication and subscriber synchronization. Native VMTX needs the supported cross-vCenter relationship, managed subscription, placement, explicit publish, and verification.
+What extra prerequisites should be checked for native VMTX distribution in VVF 9.x?	Check the supported vCenter linking/grouping relationship, common identity and DNS prerequisites, separately configured permissions, publisher-side placement, and the publish task.
+How is enabling publication different from executing Publish?	Enabling publication exposes a subscription endpoint. Publish distributes a native VM template to selected or all managed subscriptions.
+What is the check-out/check-in workflow for updating a native VM template?	Check it out as a VM, edit and test the copy, power it off, then check it in with a change description. Publish the approved revision afterward.
+What three layers should an end-to-end Content Library acceptance test validate?	Catalog access, usable/cached content, and authorized target resources; then deploy as the intended consumer and verify the guest result.
+An item is visible but deployment fails for a consumer while an administrator succeeds. What should you inspect?	Verify the item payload/cache and the consumer's effective permissions on the target folder, compute resource, network, datastore, and other mapped objects.
+What proves that a branch consumer can actually use a published image?	The actual consumer identity finds the expected release, the payload is available, deployment completes in the approved target, and the resulting guest passes the test.

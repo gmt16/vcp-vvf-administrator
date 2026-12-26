@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:01.02_Virtualization_Workload_Scenarios
+On a fully occupied vSphere cluster, Distributed Resource Scheduler can change VM placement but cannot create {{c1::additional physical capacity}}.
+In a managed desktop service, the {{c1::connection broker}} directs an authorized user to an assigned desktop.
+For a compute-only vMotion using shared storage, both hosts must be able to {{c1::access the VM’s existing virtual disks}}.
+During a supported change, a VM snapshot provides a {{c1::short-term rollback point}} while its required disk files remain available.
+To survive the destruction of an entire storage system, keep a tested backup {{c1::outside that storage system}}.

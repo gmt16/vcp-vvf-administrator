@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:01.01_Virtualization_and_Physical_Hardware
+ESX 9.0 runs directly on server hardware as a {{c1::Type 1}} hypervisor. A hypervisor running on a general-purpose OS is {{c1::Type 2}}.
+In server virtualization, the physical server supplying compute resources is the {{c1::host}}, while the operating system running inside a VM is the {{c1::guest OS}}.
+Representing a VM’s settings and stored data in configuration and virtual disk files is called {{c1::encapsulation}}.
+The logical storage container that holds a VM’s files is called a {{c1::datastore}}.
+With vSphere {{c1::DirectPath I/O}}, a guest accesses an assigned physical device directly, so placement also depends on device support.

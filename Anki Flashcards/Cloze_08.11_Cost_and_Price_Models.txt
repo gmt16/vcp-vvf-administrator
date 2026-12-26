@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.11_Cost_and_Price_Models
+In infrastructure financial management, {{c1::showback}} makes consumption and modeled financial impact visible, while chargeback assigns charges under an agreed model.
+In VCF Operations, the workflow for a changed cost input is {{c1::save → calculate → inspect the metric → compare scope}}.
+For allocation-based pricing, a lower resource activity level alone does not reduce price when the {{c1::allocated quantity}} is unchanged.
+For a 4-vCPU, 8-GB, 100-GB VM in the worked exercise, the daily price is {{c1::5.80}} after adding the 1.00 recurring service charge.
+VCF 9.1 cost visibility and upfront pricing are {{c1::later-version context}}, not mandatory VVF 9.0 baseline steps.

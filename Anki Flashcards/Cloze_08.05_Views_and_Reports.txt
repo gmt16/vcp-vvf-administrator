@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:08.05_Views_and_Reports
+For VCF Operations report downloads, {{c1::CSV}} supports tabular inspection and downstream analysis, while {{c1::PDF}} supports a readable page-oriented briefing.
+In an Operations report, Object Creation Time describes {{c1::the inventory object's creation}}, not the report-generation event.
+When designing an Operations view for multiple VM interface IP addresses, choose a representative VM with multiple adapters and add {{c1::the required per-interface IP properties}}.
+After changing a VCF Operations report template, validate the change by {{c1::generating and inspecting a fresh report}}; an existing downloaded file does not establish the new result.
+When an Operations view must be included in a report template, verify that its availability settings allow {{c1::report template creation and modification}}.

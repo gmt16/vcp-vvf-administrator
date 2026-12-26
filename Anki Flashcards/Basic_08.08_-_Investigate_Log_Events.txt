@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:08.08_-_Investigate_Log_Events
+In VVF 9.0, why begin a log investigation from an affected object in VCF Operations?	Its inventory and operational context connect the symptom to relevant sources and related infrastructure; if VM-operation data is missing, verify the corresponding vCenter integration before interpreting the absence.
+In a VCF Operations 9.0 investigation, why does a validated Logs connection not prove source ingestion?	Connection validation checks integration access; a recent identifiable record from the intended source verifies actual data arrival.
+In VCF Operations 9.0, what should you verify before accepting a search result with the expected VM display name?	Verify the VM identity, object type and managing vCenter so another object's records are not misattributed.
+A VCF Operations incident occurred at 11:20 UTC−03:00. What incident time should a UTC log search include?	14:20 UTC. Normalize the timestamp before choosing the surrounding investigation window.
+Why is an empty VCF Operations log search insufficient evidence that an object was healthy?	The query may have the wrong scope or time range, or the required records may not have been collected or remain available.
+In VCF Operations 9.0, why might a VM-only log search omit evidence for a failed task?	Relevant records may be on its vCenter or managed hosts; inspect the related-object scope and broaden it deliberately.
+During a VCF Operations investigation, why change one search dimension at a time?	It makes clear which scope or time change caused records to appear and reduces accidental attribution of unrelated events.
+A VVF 9.0 vCenter task event is present but an expected service-file record is absent. What should you check?	Check whether the configured ingestion method covers that file; API task events do not prove complete service-file collection.
+Why should a VCF Operations investigation inspect records before and after a failure?	The sequence can distinguish the initiating operation, its rejection and its outcome, which a final error alone may not explain.
+Two VVF log events have nearly identical timestamps. What additional evidence is needed before treating one as the cause of the other?	Establish a relevant object, dependency or task relationship and a sequence that supports the proposed cause.
+In VCF Operations 9.0.x, source activation fails and collector-to-Logs connectivity is blocked. What follows correction of the required firewall connectivity?	Re-save the vCenter adapter's log collection settings and verify that source records actually arrive.
+After the documented VCF Operations 9.0.1-to-9.0.2 upgrade, status says Failed but fresh logs arrive. What should be evaluated?	Confirm ingestion and evaluate the specific inventory-sync status mismatch before treating the status as proof of collection failure.
+In a VCF Operations log investigation, one authorized account sees the source while another does not under the same query. What should be checked first?	Check the failing account's access and session before changing the collectors.
+What makes a VCF Operations log investigation handoff reproducible?	Record source identities, the time window and zone, filters and related-object scope, plus representative evidence and the qualified conclusion.
+After an authorized fix for a VVF incident, how should the log investigation validate the result?	Repeat a comparable task and verify both its outcome and the new related log records.
