@@ -1,5 +1,7 @@
 # VMware vSphere Foundation 9.0 - VCP-VVF 2V0-16.25
 
+This course was generated using the Codex skills published in the [Learning Studio repository](https://github.com/gmt16/Learning-Studio).
+
 [**Study online**](https://gmt16.github.io/vcp-vvf-administrator/) · [**Watch on YouTube**](https://www.youtube.com/@LearningStudioHQ) · [**Download ZIP**](https://github.com/gmt16/vcp-vvf-administrator/archive/refs/heads/main.zip) · [**Anki flashcards**](./Anki%20Flashcards/)
 
 A virtual machine loses network access after an uplink fails. Where do you look first? In this course, you’ll learn to check the VLAN, verify the failover configuration, and use metrics and logs to investigate what happened.
@@ -7,8 +9,6 @@ A virtual machine loses network access after an uplink fails. Where do you look 
 This independent study guide helps administrators prepare for the **VCP-VVF Administrator (2V0-16.25)** exam. It starts with how a hypervisor runs a workload and builds up to deploying, securing, and monitoring a VMware vSphere Foundation 9.0 environment.
 
 **9 modules · 52 interactive lessons with quizzes · 3 timed practice exams · 104 Anki files**
-
-The course was generated in Codex using GPT-6 Astra models and the skills from [Learning Studio](https://github.com/gmt16/Learning-Studio).
 
 ## Start here
 
