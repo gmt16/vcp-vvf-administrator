@@ -2,7 +2,7 @@
 
 This course was generated using the Codex skills published in the [Learning Studio repository](https://github.com/gmt16/Learning-Studio).
 
-[**Study online**](https://gmt16.github.io/vcp-vvf-administrator/) · [**Watch on YouTube**](https://www.youtube.com/@LearningStudioHQ) · [**Download ZIP**](https://github.com/gmt16/vcp-vvf-administrator/archive/refs/heads/main.zip) · [**Anki flashcards**](./Anki%20Flashcards/)
+[**Study online**](https://gmt16.github.io/vcp-vvf-administrator/) · [**Watch on YouTube**](https://www.youtube.com/playlist?list=PLb8l8E79CiEk) · [**Download ZIP**](https://github.com/gmt16/vcp-vvf-administrator/archive/refs/heads/main.zip) · [**Anki flashcards**](./Anki%20Flashcards/)
 
 A virtual machine loses network access after an uplink fails. Where do you look first? In this course, you’ll learn to check the VLAN, verify the failover configuration, and use metrics and logs to investigate what happened.
 
